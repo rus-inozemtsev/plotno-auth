@@ -15,17 +15,30 @@ interface OAuthApp {
   resource: string;
 }
 
+/**
+ * Describes the Mac application of a service on plotno.by.
+ *
+ * - derives the client identifier and the resource from the name of the service
+ * - sets the loopback address as the return address
+ */
+function desktopApp(name: string): OAuthApp {
+  const service = name.toLowerCase();
+  return {
+    clientId: `${service}-desktop`,
+    name,
+    redirectUris: ["http://127.0.0.1/callback"],
+    resource: `https://${service}.plotno.by`,
+  };
+}
+
 /** Native applications that are allowed to use the sign-in. */
 export const oauthApps: OAuthApp[] = [
-  {
-    clientId: "vada-desktop",
-    name: "Vada",
-    redirectUris: ["http://127.0.0.1/callback"],
-    resource: "https://vada.plotno.by",
-  },
+  desktopApp("Vada"),
+  desktopApp("Skarb"),
+  desktopApp("Znichka"),
+  desktopApp("Kolas"),
+  desktopApp("Dreva"),
 ];
 
 /** Services that accept access tokens. */
-export const oauthResources = [
-  ...new Set(oauthApps.map((app) => app.resource)),
-];
+export const oauthResources = oauthApps.map((app) => app.resource);
