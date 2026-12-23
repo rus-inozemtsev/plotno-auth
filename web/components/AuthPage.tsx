@@ -1,27 +1,36 @@
 /**
  * @see https://tailwindcss.com/docs/styling-with-utility-classes
+ * @see https://nextjs.org/docs/app/api-reference/functions/use-search-params#prerendering
  */
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
+import { type Locale, localizePath } from "@/lib/locales";
 
-/** Page with the studio header, a title and the content. */
-export function AuthPage({
-  title,
-  children,
-}: {
+/** Properties of the page. */
+interface AuthPageProps {
+  locale: Locale;
+  /** Path of the page without the language. */
+  page: string;
   title: string;
   children: ReactNode;
-}) {
+}
+
+/** Page with the studio header, the language links, a title and the content. */
+export function AuthPage({ locale, page, title, children }: AuthPageProps) {
   return (
     <>
-      <header className="mx-auto w-full max-w-2xl px-6 py-6">
+      <header className="mx-auto flex w-full max-w-2xl items-center justify-between px-6 py-6">
         <a
           className="inline-flex items-center gap-2.5 font-heading text-xl font-semibold tracking-tight"
-          href="https://plotno.by"
+          href={`https://plotno.by${localizePath(locale, "/")}`}
         >
           <Logo />
           plotno
         </a>
+        <Suspense>
+          <LanguageSwitcher current={locale} page={page} />
+        </Suspense>
       </header>
       <main className="mx-auto w-full max-w-2xl px-6 py-16">
         <div className="flex max-w-sm flex-col gap-8">

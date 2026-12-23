@@ -18,6 +18,16 @@ Only `plotno-auth-web` has a public domain. The services share no files, so each
 2. Send visitors without a session to `https://auth.plotno.by/sign-in?redirect=<address of the page>`. The origin has to be listed in `TRUSTED_ORIGINS`.
 3. On the server, request `GET {AUTH_API_URL}/api/auth/get-session?disableRefresh=true` with the `cookie` header of the visitor. The answer is the session with the user, or `null`.
 
+## Languages
+
+The pages exist in three languages. The language is the first part of the address:
+
+- English: no prefix, for example `/sign-in`
+- Belarusian: `/be`, for example `/be/sign-in`
+- Russian: `/ru`, for example `/ru/sign-in`
+
+Send visitors to the page in the language of your site. The pages that an application opens use the language that the visitor chose with the links in the header, or English. Emails are sent in the language of the page. The texts are in `web/lib/messages.ts` and `api/src/email-texts.ts`.
+
 ## Sign in to a native application
 
 The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://auth.plotno.by/api/auth/.well-known/openid-configuration>.

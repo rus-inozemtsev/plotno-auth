@@ -7,6 +7,8 @@
 
 import { type ReactNode, startTransition, useActionState } from "react";
 import { Button } from "@/components/Button";
+import type { Locale } from "@/lib/locales";
+import { messages } from "@/lib/messages";
 
 /** Outcome of a form submission. */
 export interface FormResult {
@@ -16,13 +18,19 @@ export interface FormResult {
 
 /** Properties of the form. */
 interface AuthFormProps {
+  locale: Locale;
   submitLabel: string;
   onSubmit: (data: FormData) => Promise<FormResult>;
   children: ReactNode;
 }
 
 /** Form that submits its fields, shows the outcome and blocks repeated submission. */
-export function AuthForm({ submitLabel, onSubmit, children }: AuthFormProps) {
+export function AuthForm({
+  locale,
+  submitLabel,
+  onSubmit,
+  children,
+}: AuthFormProps) {
   const [result, submit, pending] = useActionState<FormResult, FormData>(
     (_previous, data) => onSubmit(data),
     {},
@@ -49,7 +57,7 @@ export function AuthForm({ submitLabel, onSubmit, children }: AuthFormProps) {
         </p>
       )}
       <Button type="submit" disabled={pending}>
-        {pending ? "Подождите…" : submitLabel}
+        {pending ? messages[locale].wait : submitLabel}
       </Button>
     </form>
   );

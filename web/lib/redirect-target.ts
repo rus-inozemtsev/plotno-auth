@@ -45,24 +45,22 @@ function authorizeTarget(searchParams: SearchParams): string {
  *
  * - if an application opened the page — returns the address that repeats its request
  * - otherwise takes the redirect parameter from the query
- * - returns the profile page if the parameter is missing or repeated
+ * - returns null if the parameter is missing or repeated
  */
-export function redirectTarget(searchParams: SearchParams): string {
+export function redirectTarget(searchParams: SearchParams): string | null {
   if (searchParams.client_id) {
     return authorizeTarget(searchParams);
   }
   const value = searchParams[parameter];
-  return typeof value === "string" && value ? value : "/";
+  return typeof value === "string" && value ? value : null;
 }
 
 /**
  * Adds the address to open after sign-in to a link.
  *
- * - returns the path unchanged if the target is the profile page
+ * - returns the path unchanged if there is no target
  * - otherwise appends the target as a query parameter
  */
-export function withRedirect(path: string, target: string): string {
-  return target === "/"
-    ? path
-    : `${path}?${parameter}=${encodeURIComponent(target)}`;
+export function withRedirect(path: string, target: string | null): string {
+  return target ? `${path}?${parameter}=${encodeURIComponent(target)}` : path;
 }

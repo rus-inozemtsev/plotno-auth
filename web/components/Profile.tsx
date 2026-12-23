@@ -8,10 +8,19 @@ import { useRouter } from "next/navigation";
 import { AuthForm } from "@/components/AuthForm";
 import { authClient } from "@/lib/auth-client";
 import { errorText } from "@/lib/error-text";
+import { type Locale, localizePath } from "@/lib/locales";
+import { messages } from "@/lib/messages";
 import type { SessionUser } from "@/lib/session";
 
 /** Data of the signed-in user and the sign-out button. */
-export function Profile({ user }: { user: SessionUser }) {
+export function Profile({
+  locale,
+  user,
+}: {
+  locale: Locale;
+  user: SessionUser;
+}) {
+  const { fields, profile } = messages[locale];
   const router = useRouter();
   const { data: session } = authClient.useSession();
   const { name, email } = session?.user ?? user;
@@ -20,22 +29,23 @@ export function Profile({ user }: { user: SessionUser }) {
     <>
       <dl className="space-y-3">
         <div>
-          <dt className="text-base text-muted">Имя</dt>
+          <dt className="text-base text-muted">{fields.name}</dt>
           <dd>{name}</dd>
         </div>
         <div>
-          <dt className="text-base text-muted">Почта</dt>
+          <dt className="text-base text-muted">{fields.email}</dt>
           <dd className="break-words">{email}</dd>
         </div>
       </dl>
       <AuthForm
-        submitLabel="Выйти"
+        locale={locale}
+        submitLabel={profile.signOut}
         onSubmit={async () => {
           const { error } = await authClient.signOut();
           if (error) {
-            return { error: errorText(error) };
+            return { error: errorText(error, locale) };
           }
-          router.replace("/sign-in");
+          router.replace(localizePath(locale, "/sign-in"));
           return {};
         }}
       >

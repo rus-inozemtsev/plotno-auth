@@ -13,6 +13,7 @@ import { jwt } from "better-auth/plugins";
 import { db } from "./db/client";
 import * as schema from "./db/schema/auth";
 import { sendEmail } from "./email";
+import { emailTextsFor } from "./email-texts";
 import { env } from "./env";
 import { oauthResources } from "./oauth/apps";
 
@@ -27,28 +28,25 @@ export const auth = betterAuth({
     enabled: true,
     requireEmailVerification: true,
     revokeSessionsOnPasswordReset: true,
-    sendResetPassword: async ({ user, url }) => {
+    sendResetPassword: async ({ user, url }, request) => {
       void sendEmail({
         to: user.email,
-        subject: "Сброс пароля",
-        text: `Чтобы задать новый пароль, откройте ссылку:\n${url}\n\nЕсли вы не просили сбросить пароль, не отвечайте на это письмо.`,
+        ...emailTextsFor(request).passwordReset(url),
       });
     },
-    onExistingUserSignUp: async ({ user }) => {
+    onExistingUserSignUp: async ({ user }, request) => {
       void sendEmail({
         to: user.email,
-        subject: "Попытка регистрации",
-        text: "Кто-то пытался зарегистрироваться с вашей почтой. Если это были вы, войдите в существующий аккаунт. Если нет, ничего делать не нужно.",
+        ...emailTextsFor(request).existingUserSignUp,
       });
     },
   },
   emailVerification: {
     autoSignInAfterVerification: true,
-    sendVerificationEmail: async ({ user, url }) => {
+    sendVerificationEmail: async ({ user, url }, request) => {
       void sendEmail({
         to: user.email,
-        subject: "Подтвердите почту",
-        text: `Чтобы подтвердить почту и войти, откройте ссылку:\n${url}\n\nЕсли вы не регистрировались, не отвечайте на это письмо.`,
+        ...emailTextsFor(request).verification(url),
       });
     },
   },

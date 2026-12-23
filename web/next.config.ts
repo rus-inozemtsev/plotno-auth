@@ -2,12 +2,33 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/output
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
  */
 import type { NextConfig } from "next";
+import { defaultLocale } from "./lib/locales";
+
+/** Pattern of the page addresses without a language. */
+const pages = "sign-in|sign-up|consent|forgot-password|reset-password";
 
 const nextConfig: NextConfig = {
   output: "standalone",
   reactCompiler: true,
+  redirects: async () => [
+    { source: `/${defaultLocale}`, destination: "/", permanent: true },
+    {
+      source: `/${defaultLocale}/:path+`,
+      destination: "/:path+",
+      permanent: true,
+    },
+  ],
+  rewrites: async () => [
+    { source: "/", destination: `/${defaultLocale}` },
+    {
+      source: `/:page(${pages})`,
+      destination: `/${defaultLocale}/:page`,
+    },
+  ],
   turbopack: {
     rules: {
       "*.css": {

@@ -5,36 +5,43 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AuthPage } from "@/components/AuthPage";
 import { ConsentForm } from "@/components/ConsentForm";
+import { localizePath } from "@/lib/locales";
+import { messages } from "@/lib/messages";
 import { getOAuthAppName } from "@/lib/oauth-app";
+import { pageLocale } from "@/lib/page-locale";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata: Metadata = { title: "Вход в приложение" };
+export async function generateMetadata({
+  params,
+}: PageProps<"/[locale]/consent">): Promise<Metadata> {
+  return { title: messages[await pageLocale(params)].consent.pageTitle };
+}
 
 /** Page on which the user allows an application to use the account. */
 export default async function ConsentPage({
+  params,
   searchParams,
-}: PageProps<"/consent">) {
+}: PageProps<"/[locale]/consent">) {
+  const locale = await pageLocale(params);
+  const { consent } = messages[locale];
   const { client_id: clientId } = await searchParams;
   const user = await getSessionUser();
   if (!user) {
-    redirect("/sign-in");
+    redirect(localizePath(locale, "/sign-in"));
   }
   const name =
     typeof clientId === "string" ? await getOAuthAppName(clientId) : null;
   if (!name) {
     return (
-      <AuthPage title="Приложение не найдено">
-        <p>Вернитесь в приложение и начните вход заново.</p>
+      <AuthPage locale={locale} page="/consent" title={consent.unknownTitle}>
+        <p>{consent.unknownText}</p>
       </AuthPage>
     );
   }
   return (
-    <AuthPage title={`Вход в ${name}`}>
-      <p>
-        Приложение {name} на этом компьютере получит ваше имя и почту{" "}
-        {user.email}. Если вы не начинали вход, закройте страницу.
-      </p>
-      <ConsentForm />
+    <AuthPage locale={locale} page="/consent" title={consent.title(name)}>
+      <p>{consent.text(name, user.email)}</p>
+      <ConsentForm locale={locale} />
     </AuthPage>
   );
 }
