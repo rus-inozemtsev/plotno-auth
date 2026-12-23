@@ -1,0 +1,14 @@
+{
+  "name": "plotno-auth",
+  "private": true,
+  "scripts": {
+    "check": "bun run check:api && bun run check:web",
+    "check:api": "cd api && bun lint && bun fmt --check && bun check",
+    "check:web": "cd web && bun --bun next typegen && bun lint && bun fmt --check && bun check",
+    "prepare": "bun --bun husky"
+  },
+  "packageManager": "bun@1.5.0",
+  "devDependencies": {
+    "husky": "9.1.7"
+  }
+}

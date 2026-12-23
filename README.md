@@ -54,11 +54,13 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
 
 ## Checks
 
-Run in `api` and in `web`:
+The linter, the formatter and the type checker are built into Bun. Run all of them for both applications in the root folder:
 
 ```bash
-bun lint && bun fmt --check && bun check
+bun run check
 ```
+
+Husky runs the same command before every commit. To turn the hook on after cloning, run `bun install` in the root folder, in `api` and in `web`.
 
 ## Change the database schema
 
