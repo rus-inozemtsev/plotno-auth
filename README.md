@@ -12,11 +12,36 @@ Shared sign-in for the sites on `*.plotno.by`, available at <https://auth.plotno
 
 Only `plotno-auth-web` has a public domain. The services share no files, so each of them can move to another server: run it there and change the address in the variable.
 
-## Use from another service
+## Sign in to a site on `*.plotno.by`
 
 1. Set `AUTH_API_URL` in the environment of the service.
 2. Send visitors without a session to `https://auth.plotno.by/sign-in?redirect=<address of the page>`. The origin has to be listed in `TRUSTED_ORIGINS`.
 3. On the server, request `GET {AUTH_API_URL}/api/auth/get-session?disableRefresh=true` with the `cookie` header of the visitor. The answer is the session with the user, or `null`.
+
+## Sign in to a native application
+
+The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://auth.plotno.by/api/auth/.well-known/openid-configuration>.
+
+1. Add the application to `api/src/oauth/apps.ts`. It is written to the database when the API starts.
+2. In the application, listen on any free port of `127.0.0.1` and open the authorization address in the browser with these parameters:
+   - `response_type=code`
+   - `client_id` from `apps.ts`
+   - `redirect_uri=http://127.0.0.1:<port>/callback`
+   - `scope=openid profile email offline_access`
+   - `resource` from `apps.ts`
+   - a random `state`
+   - `code_challenge` with `code_challenge_method=S256`
+3. Check `state`, then exchange the code at the token address. The application has no secret. Send `client_id`, `code`, `redirect_uri`, `code_verifier` and `resource` as a form.
+4. Refresh the access token with `grant_type=refresh_token` and the same `resource`. Every refresh returns a new refresh token and the previous one stops working.
+5. On sign-out, revoke the refresh token.
+
+The service of the application checks the access token as a JWT:
+
+- keys: `{AUTH_API_URL}/api/auth/jwks`
+- issuer: `https://auth.plotno.by/api/auth`
+- audience: `resource` from `apps.ts`
+- type: `at+jwt`
+- user: `sub`
 
 ## Run locally
 

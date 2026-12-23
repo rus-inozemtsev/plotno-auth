@@ -3,15 +3,20 @@
  * @see https://better-auth.com/docs/adapters/drizzle
  * @see https://better-auth.com/docs/concepts/cookies#cross-subdomain-cookies
  * @see https://better-auth.com/docs/concepts/rate-limit#connecting-ip-address
+ * @see https://better-auth.com/docs/plugins/oauth-provider
+ * @see https://better-auth.com/docs/plugins/jwt#oauth-provider-mode
  */
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
+import { oauthProvider } from "@better-auth/oauth-provider";
 import { betterAuth } from "better-auth";
+import { jwt } from "better-auth/plugins";
 import { db } from "./db/client";
 import * as schema from "./db/schema/auth";
 import { sendEmail } from "./email";
 import { env } from "./env";
+import { oauthResources } from "./oauth/apps";
 
-/** Better Auth instance: users, sessions and email with password sign-in. */
+/** Better Auth instance: users, sessions, email with password sign-in and OAuth for applications. */
 export const auth = betterAuth({
   appName: "Plotno",
   baseURL: env.publicUrl,
@@ -47,6 +52,18 @@ export const auth = betterAuth({
       });
     },
   },
+  disabledPaths: ["/token"],
+  plugins: [
+    jwt({ disableSettingJwtHeader: true }),
+    oauthProvider({
+      loginPage: "/sign-in",
+      consentPage: "/consent",
+      signup: { page: "/sign-up" },
+      resources: oauthResources,
+      clientPrivileges: () => false,
+      resourcePrivileges: () => false,
+    }),
+  ],
   advanced: {
     ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
     crossSubDomainCookies: env.cookieDomain

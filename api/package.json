@@ -8,6 +8,7 @@
   "packageManager": "bun@1.5.0",
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.7.31",
+    "@better-auth/oauth-provider": "1.7.31",
     "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
     "elysia": "1.4.34",

@@ -8,6 +8,13 @@
       "when": 1798058866454,
       "tag": "0000_auth",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798062235217,
+      "tag": "0001_oauth",
+      "breakpoints": true
     }
   ]
 }
