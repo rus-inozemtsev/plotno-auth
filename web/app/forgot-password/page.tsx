@@ -2,20 +2,20 @@
  * @see https://nextjs.org/docs/app/api-reference/components/link
  */
 import type { Metadata } from "next";
-import Link from "next/link";
-import { AuthCard } from "@/components/AuthCard";
+import { AuthPage } from "@/components/AuthPage";
 import { ForgotPasswordForm } from "@/components/ForgotPasswordForm";
+import { TextLink } from "@/components/TextLink";
 
 export const metadata: Metadata = { title: "Сброс пароля" };
 
 /** Page for requesting a password reset. */
 export default function ForgotPasswordPage() {
   return (
-    <AuthCard title="Сброс пароля">
+    <AuthPage title="Сброс пароля">
       <ForgotPasswordForm />
-      <nav className="text-sm underline underline-offset-4">
-        <Link href="/sign-in">Вернуться ко входу</Link>
+      <nav>
+        <TextLink href="/sign-in">Вернуться ко входу</TextLink>
       </nav>
-    </AuthCard>
+    </AuthPage>
   );
 }

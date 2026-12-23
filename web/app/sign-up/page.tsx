@@ -2,9 +2,9 @@
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/page#searchparams-optional
  */
 import type { Metadata } from "next";
-import Link from "next/link";
-import { AuthCard } from "@/components/AuthCard";
+import { AuthPage } from "@/components/AuthPage";
 import { SignUpForm } from "@/components/SignUpForm";
+import { TextLink } from "@/components/TextLink";
 import { redirectTarget, withRedirect } from "@/lib/redirect-target";
 
 export const metadata: Metadata = { title: "Регистрация" };
@@ -15,13 +15,13 @@ export default async function SignUpPage({
 }: PageProps<"/sign-up">) {
   const target = redirectTarget(await searchParams);
   return (
-    <AuthCard title="Регистрация">
+    <AuthPage title="Регистрация">
       <SignUpForm redirectTo={target} />
-      <nav className="text-sm underline underline-offset-4">
-        <Link href={withRedirect("/sign-in", target)}>
+      <nav>
+        <TextLink href={withRedirect("/sign-in", target)}>
           Уже есть аккаунт? Войти
-        </Link>
+        </TextLink>
       </nav>
-    </AuthCard>
+    </AuthPage>
   );
 }

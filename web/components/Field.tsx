@@ -9,11 +9,11 @@ export function Field({
   ...input
 }: ComponentProps<"input"> & { label: string }) {
   return (
-    <label className="block space-y-1.5 text-sm">
+    <label className="block space-y-1.5">
       <span className="block">{label}</span>
       <input
         required
-        className="w-full rounded-lg border border-line bg-transparent px-3 py-2.5 text-base outline-none focus-visible:ring-2 focus-visible:ring-foreground"
+        className="w-full rounded-lg border border-line bg-white px-3 py-2.5 outline-none focus-visible:border-foreground"
         {...input}
       />
     </label>

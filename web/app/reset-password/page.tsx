@@ -2,9 +2,9 @@
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/page#searchparams-optional
  */
 import type { Metadata } from "next";
-import Link from "next/link";
-import { AuthCard } from "@/components/AuthCard";
+import { AuthPage } from "@/components/AuthPage";
 import { ResetPasswordForm } from "@/components/ResetPasswordForm";
+import { TextLink } from "@/components/TextLink";
 
 export const metadata: Metadata = {
   title: "Новый пароль",
@@ -17,24 +17,18 @@ export default async function ResetPasswordPage({
 }: PageProps<"/reset-password">) {
   const { token } = await searchParams;
   return (
-    <AuthCard title="Новый пароль">
+    <AuthPage title="Новый пароль">
       {typeof token === "string" ? (
         <ResetPasswordForm token={token} />
       ) : (
         <p>
           Ссылка устарела.{" "}
-          <Link
-            href="/forgot-password"
-            className="underline underline-offset-4"
-          >
-            Запросите новую
-          </Link>
-          .
+          <TextLink href="/forgot-password">Запросите новую</TextLink>.
         </p>
       )}
-      <nav className="text-sm underline underline-offset-4">
-        <Link href="/sign-in">Перейти ко входу</Link>
+      <nav>
+        <TextLink href="/sign-in">Перейти ко входу</TextLink>
       </nav>
-    </AuthCard>
+    </AuthPage>
   );
 }

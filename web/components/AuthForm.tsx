@@ -6,6 +6,7 @@
 "use client";
 
 import { type ReactNode, startTransition, useActionState } from "react";
+import { Button } from "@/components/Button";
 
 /** Outcome of a form submission. */
 export interface FormResult {
@@ -34,7 +35,7 @@ export function AuthForm({ submitLabel, onSubmit, children }: AuthFormProps) {
   return (
     <form
       method="post"
-      className="space-y-4"
+      className="flex flex-col gap-5"
       onSubmit={(event) => {
         event.preventDefault();
         const data = new FormData(event.currentTarget);
@@ -43,17 +44,13 @@ export function AuthForm({ submitLabel, onSubmit, children }: AuthFormProps) {
     >
       {children}
       {result.error && (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-danger">
           {result.error}
         </p>
       )}
-      <button
-        type="submit"
-        disabled={pending}
-        className="w-full cursor-pointer rounded-lg bg-foreground px-4 py-2.5 font-medium text-background disabled:cursor-default disabled:opacity-60"
-      >
+      <Button type="submit" disabled={pending}>
         {pending ? "Подождите…" : submitLabel}
-      </button>
+      </Button>
     </form>
   );
 }

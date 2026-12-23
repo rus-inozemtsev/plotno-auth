@@ -20,11 +20,11 @@ export function Profile({ user }: { user: SessionUser }) {
     <>
       <dl className="space-y-3">
         <div>
-          <dt className="text-sm text-muted">Имя</dt>
+          <dt className="text-base text-muted">Имя</dt>
           <dd>{name}</dd>
         </div>
         <div>
-          <dt className="text-sm text-muted">Почта</dt>
+          <dt className="text-base text-muted">Почта</dt>
           <dd className="break-words">{email}</dd>
         </div>
       </dl>
