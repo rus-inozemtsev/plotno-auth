@@ -46,4 +46,4 @@ bun x drizzle-kit generate
 
 ## Deployment
 
-Compose `plotno-auth` in Dokploy, project plotno.by, branch `main`. The variables are described in `.env.example`.
+Compose `plotno-auth` in Dokploy, project plotno.by, branch `main`. A push to `main` starts a deployment through the GitHub webhook. The variables are described in `.env.example`.
