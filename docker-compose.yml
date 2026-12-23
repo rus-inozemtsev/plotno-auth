@@ -1,0 +1,58 @@
+# Deployment through Dokploy.
+# @see https://docs.dokploy.com/docs/core/docker-compose
+# @see https://docs.docker.com/reference/compose-file/services/
+# @see https://hub.docker.com/_/postgres
+services:
+  # Web application. The only service with a public domain.
+  plotno-auth-web:
+    build: ./web
+    environment:
+      AUTH_API_URL: ${AUTH_API_URL:?}
+    restart: unless-stopped
+    networks:
+      - dokploy-network
+
+  # Auth API. Reachable only by services in the same Docker network.
+  plotno-auth-api:
+    build: ./api
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?}
+      PUBLIC_URL: ${PUBLIC_URL:?}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      COOKIE_DOMAIN: ${COOKIE_DOMAIN:-}
+      TRUSTED_ORIGINS: ${TRUSTED_ORIGINS:-}
+      RESEND_API_KEY: ${RESEND_API_KEY:?}
+      EMAIL_FROM: ${EMAIL_FROM:?}
+    depends_on:
+      plotno-auth-pg:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - default
+      - dokploy-network
+
+  # Database. Reachable only by the API.
+  plotno-auth-pg:
+    image: postgres:19
+    environment:
+      POSTGRES_USER: auth
+      POSTGRES_DB: auth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U auth -d auth"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    volumes:
+      - plotno-auth-pg:/var/lib/postgresql
+    restart: unless-stopped
+    networks:
+      - default
+
+volumes:
+  plotno-auth-pg:
+    name: plotno-auth-pg
+
+networks:
+  dokploy-network:
+    external: true
