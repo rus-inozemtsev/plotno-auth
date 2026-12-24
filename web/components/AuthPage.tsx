@@ -6,6 +6,13 @@ import { Suspense, type ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { type Locale, localizePath } from "@/lib/locales";
+import { messages } from "@/lib/messages";
+
+/** Address of the website of the studio. */
+const studioUrl = "https://plotno.by";
+
+/** Sections of the website of the studio in the order of the header. */
+const sections = ["docs", "pricing", "blog"] as const;
 
 /** Properties of the page. */
 interface AuthPageProps {
@@ -16,18 +23,39 @@ interface AuthPageProps {
   children: ReactNode;
 }
 
-/** Page with the studio header, the language links, a title and the content. */
+/**
+ * Page with the studio header, a title and the content.
+ *
+ * - shows the name and the sections of the website of the studio
+ * - moves the sections to the second row on a narrow screen
+ * - shows the languages at the opposite edge
+ */
 export function AuthPage({ locale, page, title, children }: AuthPageProps) {
+  const texts = messages[locale];
   return (
     <>
-      <header className="mx-auto flex w-full max-w-page items-center justify-between px-gutter py-6">
+      <header className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-8 gap-y-4 px-gutter py-6">
         <a
           className="inline-flex items-center gap-2.5 font-heading text-xl font-semibold tracking-tight"
-          href={`https://plotno.by${localizePath(locale, "/")}`}
+          href={`${studioUrl}${localizePath(locale, "/")}`}
         >
           <Logo />
           Plotno
         </a>
+        <nav
+          aria-label={texts.navigation}
+          className="flex gap-6 text-base lowercase max-md:order-last max-md:w-full"
+        >
+          {sections.map((section) => (
+            <a
+              key={section}
+              className="underline-offset-4 hover:underline"
+              href={`${studioUrl}${localizePath(locale, `/${section}`)}`}
+            >
+              {texts.sections[section]}
+            </a>
+          ))}
+        </nav>
         <Suspense>
           <LanguageSwitcher current={locale} page={page} />
         </Suspense>

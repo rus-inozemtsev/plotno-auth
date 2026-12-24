@@ -38,20 +38,23 @@ export function LanguageSwitcher({ current, page }: LanguageSwitcherProps) {
   const query = useSearchParams().toString();
   const suffix = query ? `?${query}` : "";
   return (
-    <nav aria-label={messages[current].language} className="flex gap-3">
-      {locales.map((locale) => (
-        <a
-          key={locale}
-          href={`${localizePath(locale, page)}${suffix}`}
-          hrefLang={locale}
-          lang={locale}
-          aria-current={locale === current ? "page" : undefined}
-          onClick={() => rememberLocale(locale)}
-          className="border-b border-transparent text-base text-muted hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
-        >
-          {locale}
-        </a>
-      ))}
+    <nav aria-label={messages[current].language} className="ml-auto">
+      <ul className="flex gap-3 text-base">
+        {locales.map((locale) => (
+          <li key={locale}>
+            <a
+              href={`${localizePath(locale, page)}${suffix}`}
+              hrefLang={locale}
+              lang={locale}
+              aria-current={locale === current ? "page" : undefined}
+              onClick={() => rememberLocale(locale)}
+              className="border-b border-transparent text-muted hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
+            >
+              {locale}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

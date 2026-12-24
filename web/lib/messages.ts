@@ -3,6 +3,8 @@ import type { Locale } from "@/lib/locales";
 /** Texts of the pages in one language. */
 interface Messages {
   language: string;
+  navigation: string;
+  sections: { docs: string; pricing: string; blog: string };
   wait: string;
   fields: {
     name: string;
@@ -53,6 +55,8 @@ interface Messages {
 export const messages: Record<Locale, Messages> = {
   en: {
     language: "Language",
+    navigation: "Navigation",
+    sections: { docs: "Docs", pricing: "Pricing", blog: "Blog" },
     wait: "Please wait…",
     fields: {
       name: "Name",
@@ -118,6 +122,8 @@ export const messages: Record<Locale, Messages> = {
   },
   be: {
     language: "Мова",
+    navigation: "Навігацыя",
+    sections: { docs: "Дакументацыя", pricing: "Цэны", blog: "Блог" },
     wait: "Пачакайце…",
     fields: {
       name: "Імя",
@@ -183,6 +189,8 @@ export const messages: Record<Locale, Messages> = {
   },
   ru: {
     language: "Язык",
+    navigation: "Навигация",
+    sections: { docs: "Документация", pricing: "Цены", blog: "Блог" },
     wait: "Подождите…",
     fields: {
       name: "Имя",
