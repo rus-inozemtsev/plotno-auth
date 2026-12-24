@@ -56,9 +56,11 @@ export function AuthForm({
           {result.error}
         </p>
       )}
-      <Button type="submit" disabled={pending}>
-        {pending ? messages[locale].wait : submitLabel}
-      </Button>
+      <div className="pt-2">
+        <Button type="submit" disabled={pending}>
+          {pending ? messages[locale].wait : submitLabel}
+        </Button>
+      </div>
     </form>
   );
 }
