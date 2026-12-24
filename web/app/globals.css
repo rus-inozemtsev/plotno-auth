@@ -9,7 +9,7 @@
     @apply bg-background text-lg text-foreground;
   }
 
-  h1 {
-    @apply font-heading;
+  :focus-visible {
+    @apply outline-3 outline-foreground/30;
   }
 }

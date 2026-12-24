@@ -11,11 +11,7 @@ export function Field({
   return (
     <label className="block space-y-1.5">
       <span className="block">{label}</span>
-      <input
-        required
-        className="w-full rounded-lg border border-field bg-surface px-3 py-2.5 outline-none focus-visible:border-foreground"
-        {...input}
-      />
+      <input required className="ui-field ui-page-size" {...input} />
     </label>
   );
 }

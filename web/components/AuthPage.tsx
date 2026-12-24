@@ -26,7 +26,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
           href={`https://plotno.by${localizePath(locale, "/")}`}
         >
           <Logo />
-          plotno
+          Plotno
         </a>
         <Suspense>
           <LanguageSwitcher current={locale} page={page} />

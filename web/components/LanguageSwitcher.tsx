@@ -38,7 +38,7 @@ export function LanguageSwitcher({ current, page }: LanguageSwitcherProps) {
   const query = useSearchParams().toString();
   const suffix = query ? `?${query}` : "";
   return (
-    <nav aria-label={messages[current].language} className="flex gap-4">
+    <nav aria-label={messages[current].language} className="flex gap-3">
       {locales.map((locale) => (
         <a
           key={locale}
@@ -47,7 +47,7 @@ export function LanguageSwitcher({ current, page }: LanguageSwitcherProps) {
           lang={locale}
           aria-current={locale === current ? "page" : undefined}
           onClick={() => rememberLocale(locale)}
-          className="text-base text-muted underline-offset-4 hover:underline aria-[current=page]:text-foreground aria-[current=page]:underline"
+          className="border-b border-transparent text-base text-muted hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
         >
           {locale}
         </a>

@@ -39,11 +39,11 @@ export async function generateMetadata({
     description: DESCRIPTION,
     openGraph: {
       type: "website",
-      siteName: "plotno",
-      images: { alt: "plotno", height, url: src, width },
+      siteName: "Plotno",
+      images: { alt: "Plotno", height, url: src, width },
     },
     twitter: { card: "summary_large_image" },
-    title: { default: `${profile.title} — plotno`, template: "%s — plotno" },
+    title: { default: `${profile.title} — Plotno`, template: "%s — Plotno" },
     robots: { index: false },
   };
 }
