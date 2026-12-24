@@ -28,6 +28,10 @@ The pages exist in three languages. The language is the first part of the addres
 
 Send visitors to the page in the language of your site. The pages that an application opens use the language that the visitor chose with the links in the header, or English. Emails are sent in the language of the page. The texts are in `web/lib/messages.ts` and `api/src/email-texts.ts`.
 
+## Language of the account
+
+The user in the session has `language`: `en`, `be`, `ru` or `null` when nothing is chosen. To change it, send `POST {AUTH_API_URL}/api/auth/update-user` with `{"language":"be"}`, the `cookie` header of the visitor and the `origin` header of your site.
+
 ## Sign in to a native application
 
 The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://auth.plotno.by/api/auth/.well-known/openid-configuration>.

@@ -15,6 +15,13 @@
       "when": 1798062235217,
       "tag": "0001_oauth",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798078802184,
+      "tag": "0002_language",
+      "breakpoints": true
     }
   ]
 }
