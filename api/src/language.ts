@@ -3,7 +3,7 @@
  */
 
 /** Languages that a user can choose for the applications. */
-export const LANGUAGES = ["en", "be", "ru"];
+export const LANGUAGES = ["en", "be", "ru"] as const;
 
 /** Schema of the language of a user in the form that Better Auth accepts. */
 export const languageSchema = {

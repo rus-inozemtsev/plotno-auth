@@ -5,6 +5,7 @@
  * @see https://better-auth.com/docs/concepts/cookies#cross-subdomain-cookies
  * @see https://better-auth.com/docs/concepts/rate-limit#connecting-ip-address
  * @see https://better-auth.com/docs/plugins/oauth-provider
+ * @see https://better-auth.com/docs/plugins/oauth-provider/tokens#custom-claims
  * @see https://better-auth.com/docs/plugins/jwt#oauth-provider-mode
  */
 import { drizzleAdapter } from "@better-auth/drizzle-adapter";
@@ -18,6 +19,19 @@ import { emailTextsFor } from "./email-texts";
 import { env } from "./env";
 import { languageSchema } from "./language";
 import { oauthResources } from "./oauth/apps";
+import { accountLanguage, languageClaims } from "./oauth/language";
+
+/** OAuth provider that signs users in to applications. */
+const provider = oauthProvider({
+  loginPage: "/sign-in",
+  consentPage: "/consent",
+  signup: { page: "/sign-up" },
+  resources: oauthResources,
+  clientPrivileges: () => false,
+  resourcePrivileges: () => false,
+  customUserInfoClaims: ({ user, scopes }) =>
+    languageClaims(user.language, scopes),
+});
 
 /** Better Auth instance: users, sessions, email with password sign-in and OAuth for applications. */
 export const auth = betterAuth({
@@ -64,14 +78,8 @@ export const auth = betterAuth({
   disabledPaths: ["/token"],
   plugins: [
     jwt({ disableSettingJwtHeader: true }),
-    oauthProvider({
-      loginPage: "/sign-in",
-      consentPage: "/consent",
-      signup: { page: "/sign-up" },
-      resources: oauthResources,
-      clientPrivileges: () => false,
-      resourcePrivileges: () => false,
-    }),
+    provider,
+    accountLanguage(provider.options),
   ],
   advanced: {
     ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },

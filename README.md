@@ -32,6 +32,13 @@ Send visitors to the page in the language of your site. The pages that an applic
 
 The user in the session has `language`: `en`, `be`, `ru` or `null` when nothing is chosen. To change it, send `POST {AUTH_API_URL}/api/auth/update-user` with `{"language":"be"}`, the `cookie` header of the visitor and the `origin` header of your site.
 
+A native application uses its access token in the `authorization: Bearer` header. The token needs the `openid` and `profile` scopes:
+
+- read: `GET https://auth.plotno.by/api/auth/oauth2/userinfo`, the answer has `language`: `en`, `be`, `ru` or `null`
+- change: `POST https://auth.plotno.by/api/auth/oauth2/language` with the JSON body `{"language":"be"}`, the answer is the same object
+
+The second address accepts only `en`, `be` and `ru` and changes no other field of the account.
+
 ## Sign in to a native application
 
 The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://auth.plotno.by/api/auth/.well-known/openid-configuration>.
