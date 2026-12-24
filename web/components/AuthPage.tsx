@@ -7,6 +7,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
 import { type Locale, localizePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { TOUCH_AREA } from "@/lib/styles";
 
 /** Address of the website of the studio. */
 const studioUrl = "https://plotno.by";
@@ -36,7 +37,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
     <>
       <header className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-8 gap-y-4 px-gutter py-6">
         <a
-          className="inline-flex items-center gap-2.5 font-heading text-xl font-semibold tracking-tight"
+          className="inline-flex h-10 items-center gap-2.5 font-heading text-xl font-semibold tracking-tight pointer-coarse:h-touch"
           href={`${studioUrl}${localizePath(locale, "/")}`}
         >
           <Logo />
@@ -49,7 +50,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
           {sections.map((section) => (
             <a
               key={section}
-              className="underline-offset-4 hover:underline"
+              className={`underline-offset-4 hover:underline ${TOUCH_AREA}`}
               href={`${studioUrl}${localizePath(locale, `/${section}`)}`}
             >
               {texts.sections[section]}

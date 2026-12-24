@@ -12,6 +12,7 @@ import {
   localizePath,
 } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { TOUCH_AREA } from "@/lib/styles";
 
 /** Properties of the language links. */
 interface LanguageSwitcherProps {
@@ -48,7 +49,7 @@ export function LanguageSwitcher({ current, page }: LanguageSwitcherProps) {
               lang={locale}
               aria-current={locale === current ? "page" : undefined}
               onClick={() => rememberLocale(locale)}
-              className="border-b border-transparent text-muted hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground"
+              className={`border-b border-transparent text-muted hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground ${TOUCH_AREA}`}
             >
               {locale}
             </a>
