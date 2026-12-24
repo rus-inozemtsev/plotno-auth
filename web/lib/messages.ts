@@ -11,6 +11,7 @@ interface Messages {
     passwordWithLimit: string;
     newPassword: string;
   };
+  notFound: { title: string; home: string };
   profile: { title: string; signOut: string };
   signIn: {
     title: string;
@@ -60,6 +61,7 @@ export const messages: Record<Locale, Messages> = {
       passwordWithLimit: "Password, at least 8 characters",
       newPassword: "New password, at least 8 characters",
     },
+    notFound: { title: "Page not found", home: "Go to the home page" },
     profile: { title: "Account", signOut: "Sign out" },
     signIn: {
       title: "Sign in",
@@ -124,6 +126,7 @@ export const messages: Record<Locale, Messages> = {
       passwordWithLimit: "Пароль, ад 8 сімвалаў",
       newPassword: "Новы пароль, ад 8 сімвалаў",
     },
+    notFound: { title: "Старонка не знойдзена", home: "На галоўную" },
     profile: { title: "Акаўнт", signOut: "Выйсці" },
     signIn: {
       title: "Уваход",
@@ -188,6 +191,7 @@ export const messages: Record<Locale, Messages> = {
       passwordWithLimit: "Пароль, от 8 символов",
       newPassword: "Новый пароль, от 8 символов",
     },
+    notFound: { title: "Страница не найдена", home: "На главную" },
     profile: { title: "Аккаунт", signOut: "Выйти" },
     signIn: {
       title: "Вход",

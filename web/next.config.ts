@@ -6,7 +6,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
  */
 import type { NextConfig } from "next";
-import { defaultLocale } from "./lib/locales";
+import { defaultLocale, locales } from "./lib/locales";
 
 /** Pattern of the page addresses without a language. */
 const pages = "sign-in|sign-up|consent|forgot-password|reset-password";
@@ -27,6 +27,10 @@ const nextConfig: NextConfig = {
     {
       source: `/:page(${pages})`,
       destination: `/${defaultLocale}/:page`,
+    },
+    {
+      source: `/:missing((?!(?:${locales.join("|")}|api|_next)(?:/|$)).*)`,
+      destination: `/${defaultLocale}/:missing`,
     },
   ],
   turbopack: {
