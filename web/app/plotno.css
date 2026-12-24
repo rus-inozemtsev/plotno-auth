@@ -15,6 +15,8 @@
   --hover: #ffedd5;
   --danger: #b91c1c;
   --mark: #b91c1c;
+  --window-name: rgb(0 0 0 / 65.5%);
+  --window-name-inactive: rgb(0 0 0 / 28%);
 
   --page-width: 64rem;
   --text-width: 42rem;
@@ -24,7 +26,7 @@
   --sidebar-width: 16rem;
   --bar-height: 3.5rem;
   --window-bar-height: 2.75rem;
-  --window-name-inset: 5.5rem;
+  --window-name-inset: 91px;
   --control-height: 2.25rem;
   --touch-height: 2.75rem;
   --control-radius: 0.5rem;
@@ -47,6 +49,32 @@
   --hover: #2c221d;
   --danger: #ff8f80;
   --mark: #e0483b;
+  --window-name: rgb(255 255 255 / 57.5%);
+  --window-name-inactive: rgb(255 255 255 / 30%);
+}
+
+/** Header of a Mac window with the name of the product drawn like a system title. */
+.window-header {
+  display: flex;
+  height: var(--window-bar-height);
+  flex-shrink: 0;
+  align-items: center;
+  padding-right: 16px;
+  padding-left: var(--window-name-inset);
+}
+
+.window-name {
+  color: var(--window-name);
+  font: 700 13px/16px -apple-system;
+  letter-spacing: normal;
+  -webkit-font-smoothing: auto;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+:root[data-window="inactive"] .window-name {
+  color: var(--window-name-inactive);
 }
 
 @theme inline {
