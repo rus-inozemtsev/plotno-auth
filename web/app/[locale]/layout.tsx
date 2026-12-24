@@ -1,13 +1,27 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/layout
  * @see https://nextjs.org/docs/app/api-reference/functions/generate-static-params
+ * @see https://nextjs.org/docs/app/api-reference/functions/generate-metadata#opengraph
+ * @see https://nextjs.org/docs/app/api-reference/components/image#src
  */
 import type { Metadata, Viewport } from "next";
 import { commissioner } from "@/lib/fonts";
+import previewBe from "@/images/preview-be.png";
+import previewEn from "@/images/preview-en.png";
+import previewRu from "@/images/preview-ru.png";
 import { locales } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { pageLocale } from "@/lib/page-locale";
 import "../globals.css";
+
+/** Address of the site. */
+const SITE_URL = "https://auth.plotno.by";
+
+/** Names of the products that use the account. */
+const DESCRIPTION = "Sontsa, Vada, Znichka, Dreva, Kolas, Skarb";
+
+/** Picture of the preview card in each language. */
+const PREVIEWS = { be: previewBe, en: previewEn, ru: previewRu };
 
 /** Languages for which the pages exist. */
 export function generateStaticParams() {
@@ -17,8 +31,18 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: LayoutProps<"/[locale]">): Promise<Metadata> {
-  const { profile } = messages[await pageLocale(params)];
+  const locale = await pageLocale(params);
+  const { profile } = messages[locale];
+  const { height, src, width } = PREVIEWS[locale];
   return {
+    metadataBase: new URL(SITE_URL),
+    description: DESCRIPTION,
+    openGraph: {
+      type: "website",
+      siteName: "plotno",
+      images: { alt: "plotno", height, url: src, width },
+    },
+    twitter: { card: "summary_large_image" },
     title: { default: `${profile.title} — plotno`, template: "%s — plotno" },
     robots: { index: false },
   };
