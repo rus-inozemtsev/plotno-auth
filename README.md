@@ -98,4 +98,4 @@ Compose `plotno-auth` in Dokploy, project plotno.by, branch `main`. A push to `m
 
 ## License
 
-[PolyForm Strict License 1.0.0](LICENSE).
+[PolyForm Strict License 1.0.0](LICENSE) with [additional permissions](ADDITIONAL-PERMISSIONS.md).
