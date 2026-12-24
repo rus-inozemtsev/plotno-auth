@@ -38,6 +38,7 @@ export const oauthApps: OAuthApp[] = [
   desktopApp("Znichka"),
   desktopApp("Kolas"),
   desktopApp("Dreva"),
+  desktopApp("Sontsa"),
 ];
 
 /** Services that accept access tokens. */
