@@ -35,7 +35,6 @@ function desktopApp(name: string): OAuthApp {
 export const oauthApps: OAuthApp[] = [
   desktopApp("Vada"),
   desktopApp("Skarb"),
-  desktopApp("Znichka"),
   desktopApp("Kolas"),
   desktopApp("Dreva"),
   desktopApp("Sontsa"),
