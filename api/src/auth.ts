@@ -20,6 +20,7 @@ import { env } from "./env";
 import { languageSchema } from "./language";
 import { oauthResources } from "./oauth/apps";
 import { accountLanguage, languageClaims } from "./oauth/language";
+import { revokeAppTokens } from "./oauth/revoke";
 
 /** OAuth provider that signs users in to applications. */
 const provider = oauthProvider({
@@ -59,6 +60,7 @@ export const auth = betterAuth({
         ...emailTextsFor(request).passwordReset(url),
       });
     },
+    onPasswordReset: ({ user }) => revokeAppTokens(user.id),
     onExistingUserSignUp: async ({ user }, request) => {
       void sendEmail({
         to: user.email,

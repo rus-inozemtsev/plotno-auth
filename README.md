@@ -55,6 +55,7 @@ The application uses OAuth 2.1 with PKCE through the system browser. The address
 3. Check `state`, then exchange the code at the token address. The application has no secret. Send `client_id`, `code`, `redirect_uri`, `code_verifier` and `resource` as a form.
 4. Refresh the access token with `grant_type=refresh_token` and the same `resource`. Every refresh returns a new refresh token and the previous one stops working.
 5. On sign-out, revoke the refresh token.
+6. When the token address answers `invalid_grant`, ask the user to sign in again. A password reset ends all refresh tokens of the account. An access token that was issued before the reset works until it expires.
 
 The service of the application checks the access token as a JWT:
 
