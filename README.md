@@ -95,3 +95,7 @@ bun x drizzle-kit generate
 ## Deployment
 
 Compose `plotno-auth` in Dokploy, project plotno.by, branch `main`. A push to `main` starts a deployment through the GitHub webhook. The variables are described in `.env.example`.
+
+## License
+
+[PolyForm Strict License 1.0.0](LICENSE).
