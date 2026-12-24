@@ -1,25 +1,13 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/layout
- * @see https://nextjs.org/docs/app/api-reference/components/font
  * @see https://nextjs.org/docs/app/api-reference/functions/generate-static-params
  */
 import type { Metadata, Viewport } from "next";
-import { Kurale, Manrope } from "next/font/google";
+import { commissioner } from "@/lib/fonts";
 import { locales } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { pageLocale } from "@/lib/page-locale";
 import "../globals.css";
-
-const kurale = Kurale({
-  variable: "--font-kurale",
-  weight: "400",
-  subsets: ["cyrillic", "latin"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["cyrillic", "latin"],
-});
 
 /** Languages for which the pages exist. */
 export function generateStaticParams() {
@@ -45,7 +33,7 @@ export default async function RootLayout({
   return (
     <html
       lang={await pageLocale(params)}
-      className={`${kurale.variable} ${manrope.variable} antialiased`}
+      className={`${commissioner.variable} antialiased`}
     >
       <body>{children}</body>
     </html>

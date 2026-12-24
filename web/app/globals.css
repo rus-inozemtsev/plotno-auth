@@ -9,8 +9,8 @@
   --color-muted: var(--color-neutral-600);
   --color-line: var(--color-orange-200);
   --color-danger: var(--color-red-700);
-  --font-sans: var(--font-kurale), serif;
-  --font-heading: var(--font-manrope), sans-serif;
+  --font-sans: var(--font-commissioner);
+  --font-heading: var(--font-commissioner);
 }
 
 @layer base {
