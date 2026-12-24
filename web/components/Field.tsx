@@ -13,7 +13,7 @@ export function Field({
       <span className="block">{label}</span>
       <input
         required
-        className="w-full rounded-lg border border-line bg-white px-3 py-2.5 outline-none focus-visible:border-foreground"
+        className="w-full rounded-lg border border-field bg-surface px-3 py-2.5 outline-none focus-visible:border-foreground"
         {...input}
       />
     </label>

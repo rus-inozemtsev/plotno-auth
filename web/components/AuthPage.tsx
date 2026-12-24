@@ -20,7 +20,7 @@ interface AuthPageProps {
 export function AuthPage({ locale, page, title, children }: AuthPageProps) {
   return (
     <>
-      <header className="mx-auto flex w-full max-w-2xl items-center justify-between px-6 py-6">
+      <header className="mx-auto flex w-full max-w-page items-center justify-between px-gutter py-6">
         <a
           className="inline-flex items-center gap-2.5 font-heading text-xl font-semibold tracking-tight"
           href={`https://plotno.by${localizePath(locale, "/")}`}
@@ -32,7 +32,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
           <LanguageSwitcher current={locale} page={page} />
         </Suspense>
       </header>
-      <main className="mx-auto w-full max-w-2xl px-6 py-16">
+      <main className="mx-auto w-full max-w-page px-gutter py-16">
         <div className="flex max-w-sm flex-col gap-8">
           <h1 className="text-4xl font-semibold tracking-tight">{title}</h1>
           {children}

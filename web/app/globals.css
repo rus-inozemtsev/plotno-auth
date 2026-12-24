@@ -2,16 +2,7 @@
  * @see https://tailwindcss.com/docs/theme
  */
 @import "tailwindcss";
-
-@theme inline {
-  --color-background: var(--color-orange-50);
-  --color-foreground: var(--color-neutral-950);
-  --color-muted: var(--color-neutral-600);
-  --color-line: var(--color-orange-200);
-  --color-danger: var(--color-red-700);
-  --font-sans: var(--font-commissioner);
-  --font-heading: var(--font-commissioner);
-}
+@import "./plotno.css";
 
 @layer base {
   body {
