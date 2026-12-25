@@ -1,7 +1,10 @@
 /**
  * @see https://better-auth.com/docs/plugins/oauth-provider/tokens
+ * @see https://better-auth.com/docs/concepts/database#database-hooks
  * @see https://orm.drizzle.team/docs/delete
  */
+import { getCurrentAdapter } from "@better-auth/core/context";
+import type { GenericEndpointContext } from "better-auth";
 import { eq } from "drizzle-orm";
 import { db } from "../db/client";
 import { oauthAccessToken, oauthRefreshToken } from "../db/schema/auth";
@@ -21,4 +24,28 @@ export async function revokeAppTokens(userId: string): Promise<void> {
       .delete(oauthRefreshToken)
       .where(eq(oauthRefreshToken.userId, userId));
   });
+}
+
+/**
+ * Signs a user out of all applications when the user changes the password.
+ *
+ * - skips other updates of the account
+ * - throws an error, which cancels the change, if there is no session
+ * - deletes the tokens in the transaction that writes the new password
+ */
+export async function revokeAppTokensOnPasswordChange(
+  _account: unknown,
+  ctx: GenericEndpointContext | null,
+): Promise<void> {
+  if (ctx?.path !== "/change-password") {
+    return;
+  }
+  const userId = ctx.context.session?.user.id;
+  if (!userId) {
+    throw new Error("The password is changed without a session");
+  }
+  const adapter = await getCurrentAdapter(ctx.context.adapter);
+  const where = [{ field: "userId", value: userId }];
+  await adapter.deleteMany({ model: "oauthAccessToken", where });
+  await adapter.deleteMany({ model: "oauthRefreshToken", where });
 }

@@ -2,6 +2,7 @@
  * @see https://better-auth.com/docs/authentication/email-password
  * @see https://better-auth.com/docs/adapters/drizzle
  * @see https://better-auth.com/docs/concepts/database#extending-core-schema
+ * @see https://better-auth.com/docs/concepts/database#database-hooks
  * @see https://better-auth.com/docs/concepts/cookies#cross-subdomain-cookies
  * @see https://better-auth.com/docs/concepts/rate-limit#connecting-ip-address
  * @see https://better-auth.com/docs/plugins/oauth-provider
@@ -12,6 +13,7 @@ import { drizzleAdapter } from "@better-auth/drizzle-adapter";
 import { oauthProvider } from "@better-auth/oauth-provider";
 import { betterAuth } from "better-auth";
 import { jwt } from "better-auth/plugins";
+import { accountAvatar } from "./avatar/plugin";
 import { db } from "./db/client";
 import * as schema from "./db/schema/auth";
 import { sendEmail } from "./email";
@@ -20,7 +22,11 @@ import { env } from "./env";
 import { languageSchema } from "./language";
 import { oauthResources } from "./oauth/apps";
 import { accountLanguage, languageClaims } from "./oauth/language";
-import { revokeAppTokens } from "./oauth/revoke";
+import {
+  revokeAppTokens,
+  revokeAppTokensOnPasswordChange,
+} from "./oauth/revoke";
+import { profileRules } from "./profile";
 
 /** OAuth provider that signs users in to applications. */
 const provider = oauthProvider({
@@ -77,11 +83,16 @@ export const auth = betterAuth({
       });
     },
   },
+  databaseHooks: {
+    account: { update: { before: revokeAppTokensOnPasswordChange } },
+  },
   disabledPaths: ["/token"],
   plugins: [
     jwt({ disableSettingJwtHeader: true }),
     provider,
     accountLanguage(provider.options),
+    accountAvatar,
+    profileRules,
   ],
   advanced: {
     ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },

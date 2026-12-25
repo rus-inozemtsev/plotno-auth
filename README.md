@@ -39,6 +39,22 @@ A native application uses its access token in the `authorization: Bearer` header
 
 The second address accepts only `en`, `be` and `ru` and changes no other field of the account.
 
+## Avatar
+
+The user sets the avatar only on the account page. The products read its address:
+
+- session: `image` of the user, or `null` if there is no avatar
+- userinfo of a native application: `picture`, no such field if there is no avatar. The token needs the `profile` scope
+
+The address opens without a session and a token. The answer is a square WebP picture. Do not build or parse the address: a new avatar always gets a new address, and the previous one answers 404. Show the initials when there is no avatar or it does not load.
+
+`POST {AUTH_API_URL}/api/auth/avatar` and `DELETE` at the same address change the avatar. They accept requests only from the account page. `update-user` and `sign-up/email` reject the `image` field.
+
+## Name and password
+
+- `update-user` and `sign-up/email` remove the spaces around the name and reject an empty or a too long one.
+- `change-password` always ends the other sessions and the refresh tokens of the native applications.
+
 ## Sign in to a native application
 
 The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://auth.plotno.by/api/auth/.well-known/openid-configuration>.
@@ -55,7 +71,7 @@ The application uses OAuth 2.1 with PKCE through the system browser. The address
 3. Check `state`, then exchange the code at the token address. The application has no secret. Send `client_id`, `code`, `redirect_uri`, `code_verifier` and `resource` as a form.
 4. Refresh the access token with `grant_type=refresh_token` and the same `resource`. Every refresh returns a new refresh token and the previous one stops working.
 5. On sign-out, revoke the refresh token.
-6. When the token address answers `invalid_grant`, ask the user to sign in again. A password reset ends all refresh tokens of the account. An access token that was issued before the reset works until it expires.
+6. When the token address answers `invalid_grant`, ask the user to sign in again. A password reset or change ends all refresh tokens of the account. An access token that was issued before it works until it expires.
 
 The service of the application checks the access token as a JWT:
 

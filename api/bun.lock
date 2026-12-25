@@ -5,6 +5,7 @@
     "": {
       "name": "plotno-auth-api",
       "dependencies": {
+        "@better-auth/core": "1.7.31",
         "@better-auth/drizzle-adapter": "1.7.31",
         "@better-auth/oauth-provider": "1.7.31",
         "better-auth": "1.7.31",
