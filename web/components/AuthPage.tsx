@@ -5,12 +5,11 @@
 import { Suspense, type ReactNode } from "react";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Logo } from "@/components/Logo";
+import { Toaster } from "@/components/Toaster";
 import { type Locale, localizePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { STUDIO_URL } from "@/lib/studio";
 import { TOUCH_AREA } from "@/lib/styles";
-
-/** Address of the website of the studio. */
-const studioUrl = "https://plotno.by";
 
 /** Sections of the website of the studio in the order of the header. */
 const sections = ["docs", "pricing", "blog"] as const;
@@ -38,7 +37,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
       <header className="mx-auto flex w-full max-w-page flex-wrap items-center gap-x-8 gap-y-4 px-gutter py-6">
         <a
           className="inline-flex h-10 items-center gap-2.5 font-heading text-xl font-semibold tracking-tight pointer-coarse:h-touch"
-          href={`${studioUrl}${localizePath(locale, "/")}`}
+          href={`${STUDIO_URL}${localizePath(locale, "/")}`}
         >
           <Logo />
           Plotno
@@ -51,7 +50,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
             <a
               key={section}
               className={`underline-offset-4 hover:underline ${TOUCH_AREA}`}
-              href={`${studioUrl}${localizePath(locale, `/${section}`)}`}
+              href={`${STUDIO_URL}${localizePath(locale, `/${section}`)}`}
             >
               {texts.sections[section]}
             </a>
@@ -69,6 +68,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
           {children}
         </div>
       </main>
+      <Toaster locale={locale} position="fixed" />
     </>
   );
 }

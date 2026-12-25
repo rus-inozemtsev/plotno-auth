@@ -4,7 +4,7 @@
  */
 import { authClient } from "@/lib/auth-client";
 import type { AuthError } from "@/lib/error-text";
-import { languageCookie } from "@/lib/language-cookie";
+import { rememberLanguage } from "@/lib/language-cookie";
 import type { Locale } from "@/lib/locales";
 
 /** Outcome of a request that changes the avatar. */
@@ -33,19 +33,16 @@ export async function saveAvatar(avatar: Blob | null): Promise<AvatarResult> {
  *
  * - writes them to the account
  * - repeats the language in the cookie that the products read
- * - returns the error of the auth API, or null
+ * - returns the error of the auth API, if there is one
  */
 export async function saveProfile(
   name: string,
-  language: Locale | null,
-): Promise<AuthError | null> {
-  const fields = language ? { name, language } : { name };
+  language: Locale,
+): Promise<AuthError | undefined> {
+  const fields = { name, language };
   const { error } = await authClient.updateUser(fields);
   if (error) {
     return error;
   }
-  if (language) {
-    document.cookie = languageCookie(language, window.location);
-  }
-  return null;
+  rememberLanguage(language);
 }

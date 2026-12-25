@@ -8,6 +8,7 @@ const kinds = {
   primary: "ui-button-primary",
   secondary: "ui-button-secondary",
   quiet: "ui-button-quiet",
+  danger: "ui-button-danger",
 };
 
 /** Button of a page. */

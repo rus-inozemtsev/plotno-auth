@@ -1,10 +1,10 @@
 /**
  * @see https://react.dev/reference/react-dom/components/input
- * @see https://developer.mozilla.org/en-US/docs/Web/API/URL/createObjectURL_static
  */
 "use client";
 
-import { use, useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
+import { AccountCircle } from "@/components/AccountCircle";
 import { Button } from "@/components/Button";
 import { FieldError } from "@/components/FieldError";
 import {
@@ -12,8 +12,6 @@ import {
   type PictureProblem,
   prepareAvatar,
 } from "@/lib/avatar-picture";
-import { initials } from "@/lib/initials";
-import { InvalidFieldContext } from "@/lib/invalid-field";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
@@ -24,40 +22,34 @@ interface AvatarFieldProps {
   name: string;
   /** Address of the shown picture, or null if there is none. */
   picture: string | null;
-  disabled: boolean;
+  /** Reason why the last chosen file was not accepted. */
+  problem: PictureProblem | undefined;
+  isBusy: boolean;
   /** Receives the chosen avatar, or null when the user removes it. */
   onChange: (avatar: Blob | null) => void;
-  /** Reacts to a file that cannot be used. */
-  onProblem: () => void;
+  /** Receives the reason why the chosen file cannot be used. */
+  onProblem: (problem: PictureProblem) => void;
 }
 
 /**
  * Avatar with the buttons that choose, replace and remove it.
  *
- * - shows the initials if there is no picture or it does not load
  * - prepares the chosen file and passes it to the form
  * - shows the problem of a file that cannot be used
+ * - ignores the buttons while the form is submitted
  */
 export function AvatarField({
   locale,
   name,
   picture,
-  disabled,
+  problem,
+  isBusy,
   onChange,
   onProblem,
 }: AvatarFieldProps) {
   const texts = messages[locale].profile.avatar;
-  const labelId = useId();
-  const requirementsId = useId();
-  const errorId = useId();
+  const id = useId();
   const input = useRef<HTMLInputElement>(null);
-  const [problem, setProblem] = useState<PictureProblem>();
-  const invalid = use(InvalidFieldContext);
-  const error =
-    (problem && texts.problems[problem]) ??
-    (invalid?.name === "avatar" ? invalid.error : undefined);
-  const [failedPicture, setFailedPicture] = useState<string>();
-
   /** Number of the latest choice. */
   const choice = useRef(0);
 
@@ -69,66 +61,64 @@ export function AvatarField({
       return;
     }
     if (typeof result === "string") {
-      setProblem(result);
-      onProblem();
-      return;
+      onProblem(result);
+    } else {
+      onChange(result);
     }
-    setProblem(undefined);
-    onChange(result);
   }
 
   function remove() {
     choice.current += 1;
-    setProblem(undefined);
     onChange(null);
   }
 
   return (
-    <div aria-labelledby={labelId} className="flex flex-col gap-3" role="group">
-      <div className="flex flex-col gap-1">
-        <span id={labelId}>{texts.label}</span>
-        <p className="text-base text-muted" id={requirementsId}>
-          {texts.requirements}
-        </p>
-      </div>
+    <div
+      aria-labelledby={`${id}-label`}
+      className="flex flex-col gap-1.5"
+      role="group"
+    >
+      <span id={`${id}-label`}>{texts.label}</span>
+      <p className="text-muted" id={`${id}-hint`}>
+        {texts.requirements}
+      </p>
       <div className="flex items-center gap-4">
-        {picture && picture !== failedPicture ? (
-          <img
-            alt=""
-            className={`size-16 shrink-0 rounded-full object-cover xs:size-20 ${disabled ? "opacity-50" : ""}`}
-            ref={(image) => {
-              if (image?.complete && image.naturalWidth === 0) {
-                setFailedPicture(picture);
-              }
-            }}
-            src={picture}
-            onError={() => setFailedPicture(picture)}
-          />
-        ) : (
-          <span
-            aria-hidden="true"
-            className="ui-avatar ui-avatar-own size-16 text-xl xs:size-20 xs:text-2xl"
-          >
-            {initials(name)}
-          </span>
-        )}
+        <AccountCircle
+          className={`size-16 text-xl xs:size-20 xs:text-2xl ${isBusy ? "opacity-50" : ""}`}
+          name={name}
+          picture={picture}
+        />
         <div className="flex min-w-0 flex-wrap gap-1">
           <Button
-            aria-describedby={`${requirementsId} ${error ? errorId : ""}`.trim()}
-            disabled={disabled}
+            aria-describedby={`${id}-hint${problem ? ` ${id}-error` : ""}`}
+            aria-disabled={isBusy}
             kind="secondary"
-            onClick={() => input.current?.click()}
+            onClick={() => {
+              if (!isBusy) {
+                input.current?.click();
+              }
+            }}
           >
             {picture ? texts.replace : texts.upload}
           </Button>
           {picture && (
-            <Button disabled={disabled} kind="quiet" onClick={remove}>
+            <Button
+              aria-disabled={isBusy}
+              kind="quiet"
+              onClick={() => {
+                if (!isBusy) {
+                  remove();
+                }
+              }}
+            >
               {texts.remove}
             </Button>
           )}
         </div>
       </div>
-      {error && <FieldError id={errorId} text={error} />}
+      {problem && (
+        <FieldError id={`${id}-error`} text={texts.problems[problem]} />
+      )}
       <input
         ref={input}
         accept={PICTURE_TYPES.join(",")}

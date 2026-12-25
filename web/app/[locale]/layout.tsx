@@ -58,6 +58,7 @@ export default async function RootLayout({
     <html
       lang={await pageLocale(params)}
       className={`${commissioner.variable} antialiased`}
+      suppressHydrationWarning
     >
       <body>{children}</body>
     </html>

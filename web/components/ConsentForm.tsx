@@ -5,7 +5,7 @@
 
 import { AuthForm } from "@/components/AuthForm";
 import { authClient } from "@/lib/auth-client";
-import { formError } from "@/lib/error-text";
+import { emptySchema } from "@/lib/form-schemas";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
@@ -14,13 +14,12 @@ export function ConsentForm({ locale }: { locale: Locale }) {
   return (
     <AuthForm
       locale={locale}
+      schema={emptySchema}
       submitLabel={messages[locale].consent.submit}
       onSubmit={async () => {
         const { error } = await authClient.oauth2.consent({ accept: true });
-        return error ? formError(error, locale) : {};
+        return error ?? undefined;
       }}
-    >
-      {null}
-    </AuthForm>
+    />
   );
 }

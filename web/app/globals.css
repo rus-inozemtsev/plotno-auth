@@ -1,8 +1,28 @@
 /**
  * @see https://tailwindcss.com/docs/theme
+ * @see https://tailwindcss.com/docs/adding-custom-styles#adding-custom-variants
  */
 @import "tailwindcss";
 @import "./plotno.css";
+
+@custom-variant compact (&:where([data-sidebar="compact"] *));
+
+@theme inline {
+  --color-panel: var(--panel);
+  --color-faint: var(--faint);
+  --color-selected: var(--selected);
+}
+
+/** Controls of the account pages have the size of the working part of the products. */
+@layer components {
+  @media (pointer: fine) {
+    [data-shell] .ui-page-size {
+      height: var(--control-height);
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+    }
+  }
+}
 
 @layer base {
   body {

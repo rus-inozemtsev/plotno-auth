@@ -26,7 +26,13 @@ The pages exist in three languages. The language is the first part of the addres
 - Belarusian: `/be`, for example `/be/sign-in`
 - Russian: `/ru`, for example `/ru/sign-in`
 
-Send visitors to the page in the language of your site. The pages that an application opens use the language that the visitor chose with the links in the header, or English. Emails are sent in the language of the page. The texts are in `web/lib/messages.ts` and `api/src/email-texts.ts`.
+Send visitors to the page in the language of your site. A page without a language in the address, such as the pages that an application opens, is shown in the first known language of this list:
+
+1. the language that the visitor chose on any site of Plotno, from the `language` cookie
+2. the first supported language of the browser
+3. English
+
+The account pages always open in the language of the account. An account without a language uses the language of the address, then the list above. Sign-up saves the language of the form in the account. Emails are sent in the language of the page. The texts are in `web/lib/messages.ts` and `api/src/email-texts.ts`.
 
 ## Language of the account
 
@@ -55,6 +61,10 @@ The address opens without a session and a token. The answer is a square WebP pic
 - `update-user` and `sign-up/email` remove the spaces around the name and reject an empty or a too long one.
 - `change-password` always ends the other sessions and the refresh tokens of the native applications.
 
+## Sign-out on all devices
+
+`POST {AUTH_API_URL}/api/auth/sign-out-everywhere` ends all sessions of the user and deletes the tokens of the native applications. The request needs the `cookie` header of the user. The built-in `revoke-sessions` ends only the sessions.
+
 ## Sign in to a native application
 
 The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://auth.plotno.by/api/auth/.well-known/openid-configuration>.
@@ -71,7 +81,7 @@ The application uses OAuth 2.1 with PKCE through the system browser. The address
 3. Check `state`, then exchange the code at the token address. The application has no secret. Send `client_id`, `code`, `redirect_uri`, `code_verifier` and `resource` as a form.
 4. Refresh the access token with `grant_type=refresh_token` and the same `resource`. Every refresh returns a new refresh token and the previous one stops working.
 5. On sign-out, revoke the refresh token.
-6. When the token address answers `invalid_grant`, ask the user to sign in again. A password reset or change ends all refresh tokens of the account. An access token that was issued before it works until it expires.
+6. When the token address answers `invalid_grant`, ask the user to sign in again. A password reset, a password change and the sign-out on all devices end all refresh tokens of the account. An access token that was issued before it works until it expires.
 
 The service of the application checks the access token as a JWT:
 

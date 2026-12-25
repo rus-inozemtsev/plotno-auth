@@ -1,5 +1,6 @@
 import type { PictureProblem } from "@/lib/avatar-picture";
 import type { Locale } from "@/lib/locales";
+import type { Section } from "@/lib/sections";
 
 /** Texts of the pages in one language. */
 interface Messages {
@@ -26,17 +27,33 @@ interface Messages {
       problems: Record<PictureProblem, string>;
     };
     language: string;
+    languageHint: string;
     save: string;
     saving: string;
-    saved: string;
     signOut: string;
   };
+  account: Record<Section, string> & {
+    title: string;
+    email: string;
+    compactPanel: string;
+    widePanel: string;
+  };
+  signOutEverywhere: {
+    title: string;
+    note: string;
+    action: string;
+    question: string;
+    consequence: string;
+    confirm: string;
+    cancel: string;
+  };
+  toast: { saved: string; passwordChanged: string; offline: string };
   changePassword: {
     title: string;
     currentPassword: string;
     note: string;
-    success: string;
-    account: string;
+    newPassword: string;
+    requirement: string;
   };
   signIn: {
     title: string;
@@ -103,18 +120,40 @@ export const messages: Record<Locale, Messages> = {
           damaged: "The file is damaged.",
         },
       },
-      language: "Language of the services",
+      language: "Language",
+      languageHint: "One for all Plotno products",
       save: "Save",
       saving: "Saving…",
-      saved: "Saved",
       signOut: "Sign out",
     },
+    account: {
+      title: "Plotno account",
+      general: "General",
+      security: "Security and sign-in",
+      email: "Email for sign-in",
+      compactPanel: "Collapse the sidebar",
+      widePanel: "Expand the sidebar",
+    },
+    signOutEverywhere: {
+      title: "Sign out everywhere",
+      note: "You will be signed out here, on other devices and in the Mac apps.",
+      action: "Sign out everywhere",
+      question: "Sign out everywhere?",
+      consequence: "You will need to sign in again on each device.",
+      confirm: "Sign out",
+      cancel: "Cancel",
+    },
+    toast: {
+      saved: "Saved",
+      passwordChanged: "Password changed",
+      offline: "No connection. Try again.",
+    },
     changePassword: {
-      title: "Change password",
+      title: "Password",
       currentPassword: "Current password",
-      note: "You will be signed out on other devices and in the Mac apps.",
-      success: "The password is changed.",
-      account: "Back to the account",
+      note: "After the change you will be signed out on other devices and in the Mac apps.",
+      newPassword: "New password",
+      requirement: "At least 8 characters",
     },
     signIn: {
       title: "Sign in",
@@ -157,9 +196,12 @@ export const messages: Record<Locale, Messages> = {
       rateLimit: "Too many attempts. Wait a little and try again.",
       unknown: "Something went wrong. Please try again.",
       codes: {
+        EMAIL_REQUIRED: "Enter your email.",
+        PASSWORD_REQUIRED: "Enter your password.",
+        CURRENT_PASSWORD_REQUIRED: "Enter your current password.",
+        NEW_PASSWORD_REQUIRED: "Enter a new password.",
         INVALID_PASSWORD: "Wrong current password.",
         INVALID_NAME: "Enter a name, up to 100 characters.",
-        INVALID_AVATAR: "The file is damaged.",
         INVALID_EMAIL_OR_PASSWORD: "Wrong email or password.",
         EMAIL_NOT_VERIFIED:
           "The email is not confirmed. We sent you a new link.",
@@ -199,18 +241,40 @@ export const messages: Record<Locale, Messages> = {
           damaged: "Файл пашкоджаны.",
         },
       },
-      language: "Мова сэрвісаў",
+      language: "Мова",
+      languageHint: "Адна для ўсіх прадуктаў Plotno",
       save: "Захаваць",
       saving: "Захоўваем…",
-      saved: "Захавана",
       signOut: "Выйсці",
     },
+    account: {
+      title: "Акаўнт Plotno",
+      general: "Асноўныя налады",
+      security: "Бяспека і ўваход",
+      email: "Пошта для ўваходу",
+      compactPanel: "Звузіць бакавую панэль",
+      widePanel: "Разгарнуць бакавую панэль",
+    },
+    signOutEverywhere: {
+      title: "Выхад на ўсіх прыладах",
+      note: "Вы выйдзеце тут, на іншых прыладах і ў праграмах для Mac.",
+      action: "Выйсці на ўсіх прыладах",
+      question: "Выйсці на ўсіх прыладах?",
+      consequence: "Потым на кожнай трэба будзе ўвайсці нанова.",
+      confirm: "Выйсці",
+      cancel: "Скасаваць",
+    },
+    toast: {
+      saved: "Захавана",
+      passwordChanged: "Пароль зменены",
+      offline: "Няма сувязі. Паспрабуйце яшчэ раз.",
+    },
     changePassword: {
-      title: "Змяніць пароль",
+      title: "Пароль",
       currentPassword: "Цяперашні пароль",
-      note: "Уваход завершыцца на іншых прыладах і ў праграмах для Mac.",
-      success: "Пароль зменены.",
-      account: "Вярнуцца ў акаўнт",
+      note: "Пасля змены вы выйдзеце на іншых прыладах і ў праграмах для Mac.",
+      newPassword: "Новы пароль",
+      requirement: "Ад 8 сімвалаў",
     },
     signIn: {
       title: "Уваход",
@@ -253,9 +317,12 @@ export const messages: Record<Locale, Messages> = {
       rateLimit: "Занадта шмат спроб. Пачакайце крыху і паспрабуйце зноў.",
       unknown: "Нешта пайшло не так. Паспрабуйце яшчэ раз.",
       codes: {
+        EMAIL_REQUIRED: "Увядзіце пошту.",
+        PASSWORD_REQUIRED: "Увядзіце пароль.",
+        CURRENT_PASSWORD_REQUIRED: "Увядзіце цяперашні пароль.",
+        NEW_PASSWORD_REQUIRED: "Увядзіце новы пароль.",
         INVALID_PASSWORD: "Няправільны цяперашні пароль.",
         INVALID_NAME: "Увядзіце імя, да 100 сімвалаў.",
-        INVALID_AVATAR: "Файл пашкоджаны.",
         INVALID_EMAIL_OR_PASSWORD: "Няправільная пошта або пароль.",
         EMAIL_NOT_VERIFIED:
           "Пошта не пацверджана. Мы адправілі новы ліст са спасылкай.",
@@ -295,18 +362,40 @@ export const messages: Record<Locale, Messages> = {
           damaged: "Файл повреждён.",
         },
       },
-      language: "Язык сервисов",
+      language: "Язык",
+      languageHint: "Один для всех продуктов Plotno",
       save: "Сохранить",
       saving: "Сохраняем…",
-      saved: "Сохранено",
       signOut: "Выйти",
     },
+    account: {
+      title: "Аккаунт Plotno",
+      general: "Основные настройки",
+      security: "Безопасность и вход",
+      email: "Почта для входа",
+      compactPanel: "Сузить сайдбар",
+      widePanel: "Развернуть сайдбар",
+    },
+    signOutEverywhere: {
+      title: "Выход на всех устройствах",
+      note: "Вы выйдете здесь, на других устройствах и в приложениях для Mac.",
+      action: "Выйти на всех устройствах",
+      question: "Выйти на всех устройствах?",
+      consequence: "Потом на каждом нужно будет войти заново.",
+      confirm: "Выйти",
+      cancel: "Отмена",
+    },
+    toast: {
+      saved: "Сохранено",
+      passwordChanged: "Пароль изменён",
+      offline: "Нет связи. Попробуйте ещё раз.",
+    },
     changePassword: {
-      title: "Сменить пароль",
+      title: "Пароль",
       currentPassword: "Текущий пароль",
-      note: "Вход завершится на других устройствах и в приложениях для Mac.",
-      success: "Пароль изменён.",
-      account: "Вернуться в аккаунт",
+      note: "После смены вы выйдете на других устройствах и в приложениях для Mac.",
+      newPassword: "Новый пароль",
+      requirement: "От 8 символов",
     },
     signIn: {
       title: "Вход",
@@ -349,9 +438,12 @@ export const messages: Record<Locale, Messages> = {
       rateLimit: "Слишком много попыток. Подождите немного и попробуйте снова.",
       unknown: "Что-то пошло не так. Попробуйте ещё раз.",
       codes: {
+        EMAIL_REQUIRED: "Введите почту.",
+        PASSWORD_REQUIRED: "Введите пароль.",
+        CURRENT_PASSWORD_REQUIRED: "Введите текущий пароль.",
+        NEW_PASSWORD_REQUIRED: "Введите новый пароль.",
         INVALID_PASSWORD: "Неверный текущий пароль.",
         INVALID_NAME: "Введите имя, до 100 символов.",
-        INVALID_AVATAR: "Файл повреждён.",
         INVALID_EMAIL_OR_PASSWORD: "Неверная почта или пароль.",
         EMAIL_NOT_VERIFIED:
           "Почта не подтверждена. Мы отправили новое письмо со ссылкой.",
