@@ -6,7 +6,7 @@
 import { AuthForm } from "@/components/AuthForm";
 import { Field } from "@/components/Field";
 import { authClient } from "@/lib/auth-client";
-import { errorText } from "@/lib/error-text";
+import { formError } from "@/lib/error-text";
 import { type Locale, localizePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
@@ -23,7 +23,7 @@ export function ForgotPasswordForm({ locale }: { locale: Locale }) {
           redirectTo: localizePath(locale, "/reset-password"),
         });
         if (error) {
-          return { error: errorText(error, locale) };
+          return formError(error, locale);
         }
         return { success: forgotPassword.success };
       }}

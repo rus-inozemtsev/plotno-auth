@@ -43,7 +43,7 @@ export async function generateMetadata({
       images: { alt: "Plotno", height, url: src, width },
     },
     twitter: { card: "summary_large_image" },
-    title: { default: `${profile.title} — Plotno`, template: "%s — Plotno" },
+    title: { default: profile.title, template: "%s — Plotno" },
     robots: { index: false },
   };
 }

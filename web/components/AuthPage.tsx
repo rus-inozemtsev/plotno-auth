@@ -63,7 +63,7 @@ export function AuthPage({ locale, page, title, children }: AuthPageProps) {
       </header>
       <main className="mx-auto w-full max-w-page px-gutter py-16">
         <div className="flex max-w-sm flex-col gap-8">
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          <h1 className="text-2xl font-semibold tracking-tight xs:text-3xl sm:text-4xl">
             {title}
           </h1>
           {children}

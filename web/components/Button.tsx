@@ -3,11 +3,23 @@
  */
 import type { ComponentProps } from "react";
 
-/** Button with a filled background. */
-export function Button(props: ComponentProps<"button">) {
+/** Styles of the kinds of buttons. */
+const kinds = {
+  primary: "ui-button-primary",
+  secondary: "ui-button-secondary",
+  quiet: "ui-button-quiet",
+};
+
+/** Button of a page. */
+export function Button({
+  kind = "primary",
+  ...props
+}: Omit<ComponentProps<"button">, "className"> & {
+  kind?: keyof typeof kinds;
+}) {
   return (
     <button
-      className="ui-button ui-button-primary ui-page-size"
+      className={`ui-button ui-page-size ${kinds[kind]}`}
       type="button"
       {...props}
     />

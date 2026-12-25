@@ -7,12 +7,15 @@
 
 import { type ReactNode, startTransition, useActionState } from "react";
 import { Button } from "@/components/Button";
+import { FieldError } from "@/components/FieldError";
+import { checkFields, type FormError } from "@/lib/error-text";
+import { InvalidFieldContext } from "@/lib/invalid-field";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
+import { submitOnShortcut } from "@/lib/submit-shortcut";
 
 /** Outcome of a form submission. */
-export interface FormResult {
-  error?: string;
+export interface FormResult extends FormError {
   success?: string;
 }
 
@@ -31,33 +34,46 @@ export function AuthForm({
   onSubmit,
   children,
 }: AuthFormProps) {
-  const [result, submit, pending] = useActionState<FormResult, FormData>(
-    (_previous, data) => onSubmit(data),
+  const [result, submit, pending] = useActionState<FormResult, HTMLFormElement>(
+    async (_previous, form) =>
+      checkFields(form, locale) ?? onSubmit(new FormData(form)),
     {},
   );
 
   if (result.success) {
-    return <p role="status">{result.success}</p>;
+    return (
+      <p
+        ref={(message) => message?.focus()}
+        className="outline-none"
+        role="status"
+        tabIndex={-1}
+      >
+        {result.success}
+      </p>
+    );
   }
 
   return (
     <form
+      noValidate
       method="post"
       className="flex flex-col gap-5"
+      onKeyDown={submitOnShortcut}
       onSubmit={(event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget);
-        startTransition(() => submit(data));
+        if (pending) {
+          return;
+        }
+        const form = event.currentTarget;
+        startTransition(() => submit(form));
       }}
     >
-      {children}
-      {result.error && (
-        <p role="alert" className="text-danger">
-          {result.error}
-        </p>
-      )}
+      <InvalidFieldContext value={result.invalidField}>
+        {children}
+      </InvalidFieldContext>
+      {result.error && <FieldError text={result.error} />}
       <div className="pt-2">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" aria-disabled={pending}>
           {pending ? messages[locale].wait : submitLabel}
         </Button>
       </div>

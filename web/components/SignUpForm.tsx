@@ -6,7 +6,7 @@
 import { AuthForm } from "@/components/AuthForm";
 import { Field } from "@/components/Field";
 import { authClient } from "@/lib/auth-client";
-import { errorText } from "@/lib/error-text";
+import { formError } from "@/lib/error-text";
 import type { Locale } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 
@@ -31,7 +31,7 @@ export function SignUpForm({
           callbackURL: redirectTo,
         });
         if (error) {
-          return { error: errorText(error, locale) };
+          return formError(error, locale);
         }
         return { success: signUp.success };
       }}

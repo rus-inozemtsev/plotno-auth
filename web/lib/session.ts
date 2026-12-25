@@ -4,11 +4,16 @@
  */
 import { headers } from "next/headers";
 import { authApiUrl } from "@/lib/auth-api-url";
+import type { Locale } from "@/lib/locales";
 
 /** Signed-in user, as the pages show it. */
 export interface SessionUser {
   name: string;
   email: string;
+  /** Address of the avatar. */
+  image: string | null;
+  /** Language of the products, or null if none is chosen. */
+  language: Locale | null;
 }
 
 /**

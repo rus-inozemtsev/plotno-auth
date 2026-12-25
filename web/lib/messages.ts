@@ -1,3 +1,4 @@
+import type { PictureProblem } from "@/lib/avatar-picture";
 import type { Locale } from "@/lib/locales";
 
 /** Texts of the pages in one language. */
@@ -14,7 +15,29 @@ interface Messages {
     newPassword: string;
   };
   notFound: { title: string; home: string };
-  profile: { title: string; signOut: string };
+  profile: {
+    title: string;
+    avatar: {
+      label: string;
+      upload: string;
+      replace: string;
+      remove: string;
+      requirements: string;
+      problems: Record<PictureProblem, string>;
+    };
+    language: string;
+    save: string;
+    saving: string;
+    saved: string;
+    signOut: string;
+  };
+  changePassword: {
+    title: string;
+    currentPassword: string;
+    note: string;
+    success: string;
+    account: string;
+  };
   signIn: {
     title: string;
     submit: string;
@@ -66,7 +89,33 @@ export const messages: Record<Locale, Messages> = {
       newPassword: "New password, at least 8 characters",
     },
     notFound: { title: "Page not found", home: "Go to the home page" },
-    profile: { title: "Account", signOut: "Sign out" },
+    profile: {
+      title: "Plotno account",
+      avatar: {
+        label: "Avatar",
+        upload: "Upload a picture",
+        replace: "Replace",
+        remove: "Remove",
+        requirements: "JPG, PNG or WebP, up to 10 MB",
+        problems: {
+          size: "The file is larger than 10 MB.",
+          type: "This is not a JPG, PNG or WebP.",
+          damaged: "The file is damaged.",
+        },
+      },
+      language: "Language of the services",
+      save: "Save",
+      saving: "Saving…",
+      saved: "Saved",
+      signOut: "Sign out",
+    },
+    changePassword: {
+      title: "Change password",
+      currentPassword: "Current password",
+      note: "You will be signed out on other devices and in the Mac apps.",
+      success: "The password is changed.",
+      account: "Back to the account",
+    },
     signIn: {
       title: "Sign in",
       submit: "Sign in",
@@ -108,6 +157,9 @@ export const messages: Record<Locale, Messages> = {
       rateLimit: "Too many attempts. Wait a little and try again.",
       unknown: "Something went wrong. Please try again.",
       codes: {
+        INVALID_PASSWORD: "Wrong current password.",
+        INVALID_NAME: "Enter a name, up to 100 characters.",
+        INVALID_AVATAR: "The file is damaged.",
         INVALID_EMAIL_OR_PASSWORD: "Wrong email or password.",
         EMAIL_NOT_VERIFIED:
           "The email is not confirmed. We sent you a new link.",
@@ -133,7 +185,33 @@ export const messages: Record<Locale, Messages> = {
       newPassword: "Новы пароль, ад 8 сімвалаў",
     },
     notFound: { title: "Старонка не знойдзена", home: "На галоўную" },
-    profile: { title: "Акаўнт", signOut: "Выйсці" },
+    profile: {
+      title: "Акаўнт Plotno",
+      avatar: {
+        label: "Аватар",
+        upload: "Загрузіць малюнак",
+        replace: "Замяніць",
+        remove: "Прыбраць",
+        requirements: "JPG, PNG або WebP, да 10 МБ",
+        problems: {
+          size: "Файл большы за 10 МБ.",
+          type: "Гэта не JPG, PNG або WebP.",
+          damaged: "Файл пашкоджаны.",
+        },
+      },
+      language: "Мова сэрвісаў",
+      save: "Захаваць",
+      saving: "Захоўваем…",
+      saved: "Захавана",
+      signOut: "Выйсці",
+    },
+    changePassword: {
+      title: "Змяніць пароль",
+      currentPassword: "Цяперашні пароль",
+      note: "Уваход завершыцца на іншых прыладах і ў праграмах для Mac.",
+      success: "Пароль зменены.",
+      account: "Вярнуцца ў акаўнт",
+    },
     signIn: {
       title: "Уваход",
       submit: "Увайсці",
@@ -175,6 +253,9 @@ export const messages: Record<Locale, Messages> = {
       rateLimit: "Занадта шмат спроб. Пачакайце крыху і паспрабуйце зноў.",
       unknown: "Нешта пайшло не так. Паспрабуйце яшчэ раз.",
       codes: {
+        INVALID_PASSWORD: "Няправільны цяперашні пароль.",
+        INVALID_NAME: "Увядзіце імя, да 100 сімвалаў.",
+        INVALID_AVATAR: "Файл пашкоджаны.",
         INVALID_EMAIL_OR_PASSWORD: "Няправільная пошта або пароль.",
         EMAIL_NOT_VERIFIED:
           "Пошта не пацверджана. Мы адправілі новы ліст са спасылкай.",
@@ -200,7 +281,33 @@ export const messages: Record<Locale, Messages> = {
       newPassword: "Новый пароль, от 8 символов",
     },
     notFound: { title: "Страница не найдена", home: "На главную" },
-    profile: { title: "Аккаунт", signOut: "Выйти" },
+    profile: {
+      title: "Аккаунт Plotno",
+      avatar: {
+        label: "Аватар",
+        upload: "Загрузить картинку",
+        replace: "Заменить",
+        remove: "Убрать",
+        requirements: "JPG, PNG или WebP, до 10 МБ",
+        problems: {
+          size: "Файл больше 10 МБ.",
+          type: "Это не JPG, PNG или WebP.",
+          damaged: "Файл повреждён.",
+        },
+      },
+      language: "Язык сервисов",
+      save: "Сохранить",
+      saving: "Сохраняем…",
+      saved: "Сохранено",
+      signOut: "Выйти",
+    },
+    changePassword: {
+      title: "Сменить пароль",
+      currentPassword: "Текущий пароль",
+      note: "Вход завершится на других устройствах и в приложениях для Mac.",
+      success: "Пароль изменён.",
+      account: "Вернуться в аккаунт",
+    },
     signIn: {
       title: "Вход",
       submit: "Войти",
@@ -242,6 +349,9 @@ export const messages: Record<Locale, Messages> = {
       rateLimit: "Слишком много попыток. Подождите немного и попробуйте снова.",
       unknown: "Что-то пошло не так. Попробуйте ещё раз.",
       codes: {
+        INVALID_PASSWORD: "Неверный текущий пароль.",
+        INVALID_NAME: "Введите имя, до 100 символов.",
+        INVALID_AVATAR: "Файл повреждён.",
         INVALID_EMAIL_OR_PASSWORD: "Неверная почта или пароль.",
         EMAIL_NOT_VERIFIED:
           "Почта не подтверждена. Мы отправили новое письмо со ссылкой.",

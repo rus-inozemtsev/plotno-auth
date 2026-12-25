@@ -9,7 +9,8 @@ import type { NextConfig } from "next";
 import { defaultLocale, locales } from "./lib/locales";
 
 /** Pattern of the page addresses without a language. */
-const pages = "sign-in|sign-up|consent|forgot-password|reset-password";
+const pages =
+  "sign-in|sign-up|consent|forgot-password|reset-password|change-password";
 
 const nextConfig: NextConfig = {
   output: "standalone",
