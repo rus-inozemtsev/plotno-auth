@@ -35,16 +35,22 @@ export function AuthForm<Schema extends TObject>({
 }: AuthFormProps<Schema>) {
   const [error, setError] = useState<AuthError>();
   const [isDone, setDone] = useState(false);
-  const state = useAuthForm({
+  const { form, submit } = useAuthForm({
     schema,
     onSubmit: async (values) => {
-      setError(undefined);
       const result = await onSubmit(values);
       setDone(!result);
       return result;
     },
     onError: setError,
   });
+  const state = {
+    form,
+    submit: () => {
+      setError(undefined);
+      submit();
+    },
+  };
 
   if (isDone && successText) {
     return (
@@ -66,7 +72,7 @@ export function AuthForm<Schema extends TObject>({
       <div className="pt-2">
         <BusyButton
           busyLabel={messages[locale].wait}
-          isBusy={state.form.formState.isSubmitting}
+          isBusy={form.formState.isSubmitting}
           label={submitLabel}
           type="submit"
         />

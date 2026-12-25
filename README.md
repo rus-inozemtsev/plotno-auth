@@ -63,7 +63,7 @@ The address opens without a session and a token. The answer is a square WebP pic
 
 ## Sign-out on all devices
 
-`POST {AUTH_API_URL}/api/auth/sign-out-everywhere` ends all sessions of the user and deletes the tokens of the native applications. The request needs the `cookie` header of the user. The built-in `revoke-sessions` ends only the sessions.
+`POST {AUTH_API_URL}/api/auth/sign-out-everywhere` ends all sessions of the user and deletes the tokens of the native applications. The request needs the `cookie` header of the user and the `origin` header of your site. The built-in `revoke-sessions` ends only the sessions.
 
 ## Sign in to a native application
 

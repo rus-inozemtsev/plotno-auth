@@ -49,7 +49,7 @@ export function ProfileForm({
 }) {
   const { fields, profile } = messages[locale];
   const router = useRouter();
-  const [draft] = useState(readDraft);
+  const [draft] = useState(() => readDraft(user.email));
   const [avatar, setAvatar] = useState(draft.avatar);
   const [savedPicture, setSavedPicture] = useState(user.image);
   const [problem, setProblem] = useState<PictureProblem>();
@@ -57,7 +57,7 @@ export function ProfileForm({
   function changeAvatar(next: AvatarDraft | undefined) {
     releaseAvatar(avatar);
     setAvatar(next);
-    keepDraft({ avatar: next });
+    keepDraft(user.email, { avatar: next });
   }
 
   async function sendAvatar({ data }: AvatarDraft): Promise<AuthError | null> {
@@ -87,7 +87,8 @@ export function ProfileForm({
       if (error) {
         return error;
       }
-      keepDraft({ name: undefined, language: undefined });
+      setProblem(undefined);
+      keepDraft(user.email, { name: undefined, language: undefined });
       showToast({ kind: "saved" });
       router.refresh();
     },
@@ -113,13 +114,13 @@ export function ProfileForm({
         label={fields.name}
         locale={locale}
         name="name"
-        onInput={(name) => keepDraft({ name })}
+        onInput={(name) => keepDraft(user.email, { name })}
       />
       <LanguageField
         hint={profile.languageHint}
         label={profile.language}
         name="language"
-        onChoose={(language) => keepDraft({ language })}
+        onChoose={(language) => keepDraft(user.email, { language })}
       />
       <BusyButton
         busyLabel={profile.saving}

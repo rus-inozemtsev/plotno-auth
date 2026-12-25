@@ -33,6 +33,22 @@ function saveSidebar(isNarrow: boolean): void {
   }
 }
 
+/**
+ * Applies the stored form of the side panel to the document.
+ *
+ * - reads the record from the local storage
+ * - marks the document if the side panel is narrow
+ */
+export function restoreSidebar(): void {
+  try {
+    if (localStorage.getItem(SIDEBAR_KEY)) {
+      document.documentElement.dataset.sidebar = "compact";
+    }
+  } catch (error) {
+    console.error("Failed to read the form of the side panel:", error);
+  }
+}
+
 /** Makes the side panel narrow or wide and saves the choice. */
 export function toggleSidebar(): void {
   const isNarrow = !isCompact();

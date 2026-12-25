@@ -35,7 +35,11 @@ export function SignOutEverywhere({ locale }: { locale: Locale }) {
 
   return (
     <div className="flex">
-      <Button kind="secondary" onClick={() => dialog.current?.showModal()}>
+      <Button
+        isLarge={false}
+        kind="secondary"
+        onClick={() => dialog.current?.showModal()}
+      >
         {texts.action}
       </Button>
       <dialog
@@ -54,12 +58,14 @@ export function SignOutEverywhere({ locale }: { locale: Locale }) {
           <BusyButton
             busyLabel={wait}
             isBusy={isBusy}
+            isLarge={false}
             kind="danger"
             label={texts.confirm}
             onClick={() => void confirm()}
           />
           <Button
             aria-disabled={isBusy}
+            isLarge={false}
             kind="secondary"
             onClick={() => {
               if (!isBusy) {

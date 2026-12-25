@@ -49,7 +49,7 @@ export function Shell({ locale, user, children }: ShellProps) {
         </p>
         <nav
           aria-label={navigation}
-          className="flex min-h-0 flex-1 flex-col gap-1"
+          className="flex min-h-0 flex-1 flex-col gap-1 compact:pt-0.5"
         >
           <SectionLinks locale={locale} place="sidebar" />
         </nav>

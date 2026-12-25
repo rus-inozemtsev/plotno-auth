@@ -1,3 +1,6 @@
+/**
+ * @see https://react.dev/reference/rsc/use-client
+ */
 "use client";
 
 import type { Locale } from "@/lib/locales";

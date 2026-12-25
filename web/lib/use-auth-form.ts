@@ -79,10 +79,10 @@ export function useAuthForm<Schema extends TObject>({
       }
       return !error;
     } catch (cause) {
+      console.error("Failed to send the form:", cause);
       if (cause instanceof TypeError) {
         showToast({ kind: "offline" });
       } else {
-        console.error("Failed to send the form:", cause);
         onError(UNKNOWN_ERROR);
       }
       return false;

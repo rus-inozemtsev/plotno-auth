@@ -15,15 +15,15 @@ interface ProfileDraft {
   avatar?: AvatarDraft;
 }
 
-/** Edits in the memory of the page while the user moves between the sections. */
-let draft: ProfileDraft = {};
+/** Edits in the memory of the page while the user moves between the sections, with the email of the user. */
+let draft: { email: string; edits: ProfileDraft } | undefined;
 
-/** Returns the edits that are not saved yet. */
-export function readDraft(): ProfileDraft {
-  return draft;
+/** Returns the edits of a user that are not saved yet. */
+export function readDraft(email: string): ProfileDraft {
+  return draft?.email === email ? draft.edits : {};
 }
 
-/** Adds changes to the edits. An undefined value removes an edit. */
-export function keepDraft(changes: ProfileDraft): void {
-  draft = { ...draft, ...changes };
+/** Adds changes to the edits of a user. An undefined value removes an edit. */
+export function keepDraft(email: string, changes: ProfileDraft): void {
+  draft = { email, edits: { ...readDraft(email), ...changes } };
 }

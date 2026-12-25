@@ -14,13 +14,16 @@ const kinds = {
 /** Button of a page. */
 export function Button({
   kind = "primary",
+  isLarge = true,
   ...props
 }: Omit<ComponentProps<"button">, "className"> & {
   kind?: keyof typeof kinds;
+  /** Whether the button has the size of the fields of a page. */
+  isLarge?: boolean;
 }) {
   return (
     <button
-      className={`ui-button ui-page-size ${kinds[kind]}`}
+      className={`ui-button ${isLarge ? "ui-page-size" : ""} ${kinds[kind]}`}
       type="button"
       {...props}
     />
