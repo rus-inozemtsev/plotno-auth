@@ -4,7 +4,7 @@
   "scripts": {
     "check": "bun run check:api && bun run check:web",
     "check:api": "cd api && bun lint && bun fmt --check && bun check",
-    "check:web": "cd web && bun --bun next typegen && bun lint && bun fmt --check && bun check",
+    "check:web": "cd web && bun --bun next typegen && bun lint && bun fmt --check && bun check && bun test",
     "prepare": "bun --bun husky"
   },
   "packageManager": "bun@1.5.0",

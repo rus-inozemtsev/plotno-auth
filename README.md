@@ -92,7 +92,7 @@ docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
 
 ## Checks
 
-The linter, the formatter and the type checker are built into Bun. Run all of them for both applications in the root folder:
+The linter, the formatter, the type checker and the test runner are built into Bun. Run all of them for both applications in the root folder:
 
 ```bash
 bun run check

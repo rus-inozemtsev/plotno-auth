@@ -9,13 +9,17 @@
   },
   "dependencies": {
     "@better-auth/oauth-provider": "1.7.31",
+    "@hookform/resolvers": "7.0.29",
     "better-auth": "1.7.31",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
+    "typebox": "1.4.12"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.5",
+    "@types/bun": "1.5.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
