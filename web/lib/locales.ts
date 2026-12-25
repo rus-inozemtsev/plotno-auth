@@ -7,7 +7,7 @@ export type Locale = (typeof locales)[number];
 /** Language of the pages without a prefix in the address. */
 export const defaultLocale: Locale = "en";
 
-/** Cookie with the language that the visitor chose. */
+/** Cookie of this site with an earlier choice of the visitor. The common cookie of the products replaces it. */
 export const localeCookie = "locale";
 
 /** Tells whether a value is the code of a supported language. */

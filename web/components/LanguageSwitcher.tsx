@@ -1,16 +1,11 @@
 /**
  * @see https://nextjs.org/docs/app/api-reference/functions/use-search-params
- * @see https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie
  */
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import {
-  type Locale,
-  localeCookie,
-  locales,
-  localizePath,
-} from "@/lib/locales";
+import { rememberLanguage } from "@/lib/language-cookie";
+import { type Locale, locales, localizePath } from "@/lib/locales";
 import { messages } from "@/lib/messages";
 import { TOUCH_AREA } from "@/lib/styles";
 
@@ -19,14 +14,6 @@ interface LanguageSwitcherProps {
   current: Locale;
   /** Path of the page without the language. */
   page: string;
-}
-
-/** Period for which the choice of the visitor is stored, in seconds. */
-const cookieMaxAge = 60 * 60 * 24 * 365;
-
-/** Stores the language that the visitor chose. */
-function rememberLocale(locale: Locale) {
-  document.cookie = `${localeCookie}=${locale}; path=/; max-age=${cookieMaxAge}; samesite=lax`;
 }
 
 /**
@@ -48,7 +35,7 @@ export function LanguageSwitcher({ current, page }: LanguageSwitcherProps) {
               hrefLang={locale}
               lang={locale}
               aria-current={locale === current ? "page" : undefined}
-              onClick={() => rememberLocale(locale)}
+              onClick={() => rememberLanguage(locale)}
               className={`border-b border-transparent text-muted hover:text-foreground aria-[current=page]:border-foreground aria-[current=page]:text-foreground ${TOUCH_AREA}`}
             >
               {locale}

@@ -1,13 +1,19 @@
 /**
  * @see https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie
+ * @see https://developer.mozilla.org/en-US/docs/Web/API/Document/cookie
  */
 import type { Locale } from "@/lib/locales";
 
 /** Name of the cookie with the language of all products. */
-const LANGUAGE_COOKIE = "language";
+export const LANGUAGE_COOKIE = "language";
 
 /** Lifetime of the cookie in seconds. */
 const MAX_AGE = 365 * 24 * 60 * 60;
+
+/** Stores the language for all products in the browser. */
+export function rememberLanguage(locale: Locale): void {
+  document.cookie = languageCookie(locale, window.location);
+}
 
 /**
  * Builds the cookie that keeps the language of all products.
@@ -15,7 +21,7 @@ const MAX_AGE = 365 * 24 * 60 * 60;
  * - shares it with the neighboring sites of the parent domain
  * - limits it to encrypted connections if the site uses them
  */
-export function languageCookie(
+function languageCookie(
   locale: Locale,
   { hostname, protocol }: { hostname: string; protocol: string },
 ): string {

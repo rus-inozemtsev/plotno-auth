@@ -5,24 +5,30 @@
  */
 import { type NextRequest, NextResponse } from "next/server";
 import { authApiUrl } from "@/lib/auth-api-url";
-import { isLocale, localeCookie, localizePath } from "@/lib/locales";
+import { localizePath } from "@/lib/locales";
+import { visitorLocale } from "@/lib/visitor-locale";
 
-/** Pages that the auth API opens during the sign-in of an application. */
-const oauthPages = ["/sign-in", "/consent"];
+/** Pages for visitors that have an address without a language. */
+const visitorPages = [
+  "/sign-in",
+  "/sign-up",
+  "/forgot-password",
+  "/reset-password",
+  "/consent",
+];
 
 /**
- * Selects the language of a page that an application opened.
+ * Selects the language of a page whose address has none.
  *
- * - reads the language that the visitor chose from the cookie
+ * - finds the language of the visitor
  * - renders the page in that language at the same address
- * - leaves other requests unchanged
  */
-function localizeOAuthPage(request: NextRequest): NextResponse {
-  const { pathname, search, searchParams } = request.nextUrl;
-  const locale = request.cookies.get(localeCookie)?.value;
-  if (!searchParams.has("client_id") || !isLocale(locale)) {
-    return NextResponse.next();
-  }
+function localizeVisitorPage(request: NextRequest): NextResponse {
+  const { pathname, search } = request.nextUrl;
+  const locale = visitorLocale(
+    (name) => request.cookies.get(name)?.value,
+    request.headers.get("accept-language"),
+  );
   const path = localizePath(locale, pathname);
   return path === pathname
     ? NextResponse.next()
@@ -32,13 +38,13 @@ function localizeOAuthPage(request: NextRequest): NextResponse {
 /**
  * Routes requests to the auth API and to the pages.
  *
- * - selects the language of the pages that an application opened
+ * - selects the language of the pages whose address has none
  * - rewrites the other requests to the address of the API with the same path and query
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
-  if (oauthPages.includes(pathname)) {
-    return localizeOAuthPage(request);
+  if (visitorPages.includes(pathname)) {
+    return localizeVisitorPage(request);
   }
   return NextResponse.rewrite(authApiUrl(`${pathname}${search}`));
 }
@@ -48,6 +54,9 @@ export const config = {
     "/api/auth/:path*",
     "/.well-known/oauth-authorization-server/api/auth",
     "/sign-in",
+    "/sign-up",
+    "/forgot-password",
+    "/reset-password",
     "/consent",
   ],
 };
