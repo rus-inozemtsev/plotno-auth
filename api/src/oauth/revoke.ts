@@ -27,6 +27,22 @@ export async function revokeAppTokens(userId: string): Promise<void> {
 }
 
 /**
+ * Deletes the tokens of all applications of a user in the current transaction.
+ *
+ * - deletes the access tokens of the user
+ * - deletes the refresh tokens of the user
+ */
+export async function deleteAppTokens(
+  adapter: Parameters<typeof getCurrentAdapter>[0],
+  userId: string,
+): Promise<void> {
+  const current = await getCurrentAdapter(adapter);
+  const where = [{ field: "userId", value: userId }];
+  await current.deleteMany({ model: "oauthAccessToken", where });
+  await current.deleteMany({ model: "oauthRefreshToken", where });
+}
+
+/**
  * Signs a user out of all applications when the user changes the password.
  *
  * - skips other updates of the account
@@ -44,8 +60,5 @@ export async function revokeAppTokensOnPasswordChange(
   if (!userId) {
     throw new Error("The password is changed without a session");
   }
-  const adapter = await getCurrentAdapter(ctx.context.adapter);
-  const where = [{ field: "userId", value: userId }];
-  await adapter.deleteMany({ model: "oauthAccessToken", where });
-  await adapter.deleteMany({ model: "oauthRefreshToken", where });
+  await deleteAppTokens(ctx.context.adapter, userId);
 }

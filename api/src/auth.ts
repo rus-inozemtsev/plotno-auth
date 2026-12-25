@@ -28,6 +28,7 @@ import {
   revokeAppTokensOnPasswordChange,
 } from "./oauth/revoke";
 import { profileRules } from "./profile";
+import { signOutEverywhere } from "./sign-out-everywhere";
 
 /** Time from the sign-in on a site to the end of the session, in seconds. */
 const SESSION_LIFETIME = 90 * 24 * 60 * 60;
@@ -98,6 +99,7 @@ export const auth = betterAuth({
     accountLanguage(provider.options),
     accountAvatar,
     profileRules,
+    signOutEverywhere,
   ],
   advanced: {
     ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
