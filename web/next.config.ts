@@ -2,6 +2,7 @@
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/output
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/reactCompiler
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack
+ * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/headers#strict-transport-security
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/redirects
  * @see https://nextjs.org/docs/app/api-reference/config/next-config-js/rewrites
  */
@@ -15,6 +16,14 @@ const pages =
 const nextConfig: NextConfig = {
   output: "standalone",
   reactCompiler: true,
+  headers: async () => [
+    {
+      source: "/:path*",
+      headers: [
+        { key: "Strict-Transport-Security", value: "max-age=63072000" },
+      ],
+    },
+  ],
   redirects: async () => [
     { source: `/${defaultLocale}`, destination: "/", permanent: true },
     {
