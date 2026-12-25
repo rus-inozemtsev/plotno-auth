@@ -2,6 +2,7 @@
  * @see https://better-auth.com/docs/authentication/email-password
  * @see https://better-auth.com/docs/adapters/drizzle
  * @see https://better-auth.com/docs/concepts/database#extending-core-schema
+ * @see https://better-auth.com/docs/concepts/session-management#session-expiration
  * @see https://better-auth.com/docs/concepts/database#database-hooks
  * @see https://better-auth.com/docs/concepts/cookies#cross-subdomain-cookies
  * @see https://better-auth.com/docs/concepts/rate-limit#connecting-ip-address
@@ -27,6 +28,9 @@ import {
   revokeAppTokensOnPasswordChange,
 } from "./oauth/revoke";
 import { profileRules } from "./profile";
+
+/** Time from the sign-in on a site to the end of the session, in seconds. */
+const SESSION_LIFETIME = 90 * 24 * 60 * 60;
 
 /** OAuth provider that signs users in to applications. */
 const provider = oauthProvider({
@@ -56,6 +60,7 @@ export const auth = betterAuth({
       },
     },
   },
+  session: { expiresIn: SESSION_LIFETIME },
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: true,
