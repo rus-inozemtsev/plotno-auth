@@ -33,12 +33,17 @@ import { signOutEverywhere } from "./sign-out-everywhere";
 /** Time from the sign-in on a site to the end of the session, in seconds. */
 const SESSION_LIFETIME = 90 * 24 * 60 * 60;
 
+/** Audience of the tokens issued at the previous address, for which the user description is available. */
+const previousAudience = env.previousUrl
+  ? [new URL("/api/auth/oauth2/userinfo", env.previousUrl).href]
+  : [];
+
 /** OAuth provider that signs users in to applications. */
 const provider = oauthProvider({
   loginPage: "/sign-in",
   consentPage: "/consent",
   signup: { page: "/sign-up" },
-  resources: oauthResources,
+  resources: [...oauthResources, ...previousAudience],
   clientPrivileges: () => false,
   resourcePrivileges: () => false,
   customUserInfoClaims: ({ user, scopes }) =>
@@ -94,7 +99,10 @@ export const auth = betterAuth({
   },
   disabledPaths: ["/token"],
   plugins: [
-    jwt({ disableSettingJwtHeader: true }),
+    jwt({
+      disableSettingJwtHeader: true,
+      jwt: { issuer: env.tokenIssuer },
+    }),
     provider,
     accountLanguage(provider.options),
     accountAvatar,

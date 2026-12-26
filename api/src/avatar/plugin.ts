@@ -23,13 +23,18 @@ const MAX_BYTES = 512 * 1024;
 /** Number of changes that a client can make within the window in seconds. */
 const RATE_LIMIT = { window: 600, max: 10 };
 
+/** Origins of the account page. */
+const ownOrigins = [env.publicUrl, env.previousUrl]
+  .filter((url) => url !== undefined)
+  .map((url) => new URL(url).origin);
+
 /**
  * Rejects requests that were not sent by the pages of this service.
  *
  * - compares the origin of the request with the public address
  */
 const ownPagesOnly = createAuthMiddleware(async (ctx) => {
-  if (ctx.headers?.get("origin") !== new URL(env.publicUrl).origin) {
+  if (!ownOrigins.includes(ctx.headers?.get("origin") ?? "")) {
     throw new APIError("FORBIDDEN", {
       code: "INVALID_ORIGIN",
       message: "Invalid origin",

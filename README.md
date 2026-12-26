@@ -1,6 +1,6 @@
 # plotno-auth
 
-Shared sign-in for the sites on `*.plotno.by`, available at <https://auth.plotno.by>.
+Shared sign-in for the sites on `*.plotno.by`, available at <https://account.plotno.by>.
 
 ## Services
 
@@ -15,7 +15,7 @@ Only `plotno-auth-web` has a public domain. The services share no files, so each
 ## Sign in to a site on `*.plotno.by`
 
 1. Set `AUTH_API_URL` in the environment of the service.
-2. Send visitors without a session to `https://auth.plotno.by/sign-in?redirect=<address of the page>`. The origin has to be listed in `TRUSTED_ORIGINS`.
+2. Send visitors without a session to `https://account.plotno.by/sign-in?redirect=<address of the page>`. The origin has to be listed in `TRUSTED_ORIGINS`.
 3. On the server, request `GET {AUTH_API_URL}/api/auth/get-session?disableRefresh=true` with the `cookie` header of the visitor. The answer is the session with the user, or `null`.
 
 ## Languages
@@ -40,8 +40,8 @@ The user in the session has `language`: `en`, `be`, `ru` or `null` when nothing 
 
 A native application uses its access token in the `authorization: Bearer` header. The token needs the `openid` and `profile` scopes:
 
-- read: `GET https://auth.plotno.by/api/auth/oauth2/userinfo`, the answer has `language`: `en`, `be`, `ru` or `null`
-- change: `POST https://auth.plotno.by/api/auth/oauth2/language` with the JSON body `{"language":"be"}`, the answer is the same object
+- read: `GET https://account.plotno.by/api/auth/oauth2/userinfo`, the answer has `language`: `en`, `be`, `ru` or `null`
+- change: `POST https://account.plotno.by/api/auth/oauth2/language` with the JSON body `{"language":"be"}`, the answer is the same object
 
 The second address accepts only `en`, `be` and `ru` and changes no other field of the account.
 
@@ -67,7 +67,7 @@ The address opens without a session and a token. The answer is a square WebP pic
 
 ## Sign in to a native application
 
-The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://auth.plotno.by/api/auth/.well-known/openid-configuration>.
+The application uses OAuth 2.1 with PKCE through the system browser. The addresses are listed at <https://account.plotno.by/api/auth/.well-known/openid-configuration>.
 
 1. Add the application to `api/src/oauth/apps.ts`. It is written to the database when the API starts.
 2. In the application, listen on any free port of `127.0.0.1` and open the authorization address in the browser with these parameters:
@@ -86,7 +86,7 @@ The application uses OAuth 2.1 with PKCE through the system browser. The address
 The service of the application checks the access token as a JWT:
 
 - keys: `{AUTH_API_URL}/api/auth/jwks`
-- issuer: `https://auth.plotno.by/api/auth`
+- issuer: `https://account.plotno.by/api/auth`
 - audience: `resource` from `apps.ts`
 - type: `at+jwt`
 - user: `sub`
@@ -122,6 +122,15 @@ bun x drizzle-kit generate
 ## Deployment
 
 Compose `plotno-auth` in Dokploy, project plotno.by, branch `main`. A push to `main` starts a deployment through the GitHub webhook. The variables are described in `.env.example`.
+
+## Change the public address
+
+The service works at two addresses at the same time, so that sites and applications can move one by one:
+
+1. Set `PUBLIC_URL` to the new address, `PREVIOUS_URL` to the old one and `TOKEN_ISSUER` to the old issuer.
+2. Let every service accept both issuers and use the new address. Release the applications with the new address.
+3. Clear `TOKEN_ISSUER`. New tokens get the new issuer.
+4. When the old address is not used any more, clear `PREVIOUS_URL` and turn the address off.
 
 ## License
 

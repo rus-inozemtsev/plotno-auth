@@ -15,7 +15,7 @@ import { pageLocale } from "@/lib/page-locale";
 import "../globals.css";
 
 /** Address of the site. */
-const SITE_URL = "https://auth.plotno.by";
+const SITE_URL = "https://account.plotno.by";
 
 /** Names of the products that use the account. */
 const DESCRIPTION = "Sontsa, Vada, Znichka, Dreva, Kolas, Skarb";

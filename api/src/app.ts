@@ -7,11 +7,13 @@ import { sql } from "drizzle-orm";
 import { Elysia } from "elysia";
 import { auth } from "./auth";
 import { avatarRoute } from "./avatar/route";
+import { updateAvatarAddresses } from "./avatar/store";
 import { db } from "./db/client";
 import { env } from "./env";
 import { seedOAuthApps } from "./oauth/seed";
 
 await seedOAuthApps();
+await updateAvatarAddresses();
 
 const app = new Elysia()
   .onError(({ code, error }) => {

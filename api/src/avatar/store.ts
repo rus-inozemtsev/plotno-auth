@@ -2,8 +2,9 @@
  * @see https://orm.drizzle.team/docs/transactions
  * @see https://orm.drizzle.team/docs/select#for
  * @see https://orm.drizzle.team/docs/insert#upserts-and-conflicts
+ * @see https://orm.drizzle.team/docs/update#update--from
  */
-import { eq } from "drizzle-orm";
+import { and, eq, ne, sql } from "drizzle-orm";
 import { db } from "../db/client";
 import { user } from "../db/schema/auth";
 import { avatar } from "../db/schema/avatar";
@@ -11,6 +12,9 @@ import { env } from "../env";
 
 /** Path of the avatars on the public address of the service. */
 export const AVATAR_PATH = "/api/auth/avatar";
+
+/** Address of the avatars without the identifier. */
+const AVATAR_URL = new URL(`${AVATAR_PATH}/`, env.publicUrl).href;
 
 /** Transaction of the database client. */
 type Transaction = Parameters<Parameters<typeof db.transaction>[0]>[0];
@@ -40,7 +44,7 @@ export async function saveAvatar(
   data: Uint8Array<ArrayBuffer>,
 ): Promise<string> {
   const id = crypto.randomUUID();
-  const image = `${new URL(env.publicUrl).origin}${AVATAR_PATH}/${id}`;
+  const image = `${AVATAR_URL}${id}`;
   await db.transaction(async (transaction) => {
     await lockUser(transaction, userId);
     await transaction
@@ -81,4 +85,19 @@ export async function findAvatar(
     .from(avatar)
     .where(eq(avatar.id, id));
   return found?.data ?? null;
+}
+
+/**
+ * Writes the current public address to the avatars of all users.
+ *
+ * - builds the address of each stored avatar
+ * - updates the users whose address differs
+ */
+export async function updateAvatarAddresses(): Promise<void> {
+  const image = sql<string>`${AVATAR_URL}::text || ${avatar.id}`;
+  await db
+    .update(user)
+    .set({ image })
+    .from(avatar)
+    .where(and(eq(avatar.userId, user.id), ne(user.image, image)));
 }

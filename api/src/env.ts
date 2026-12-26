@@ -17,12 +17,19 @@ function required(name: string): string {
   return value;
 }
 
+/** Public address that the service had before the current one. */
+const previousUrl = process.env.PREVIOUS_URL || undefined;
+
 /** Settings of the service. All of them come from the environment. */
 export const env = {
   /** Connection string of the Postgres database. */
   databaseUrl: required("DATABASE_URL"),
   /** Public address of the web application, used in links and cookies. */
   publicUrl: required("PUBLIC_URL"),
+  /** Previous public address, at which the service also works. */
+  previousUrl,
+  /** Issuer of the tokens. Unset means the address of the auth API on the public address. */
+  tokenIssuer: process.env.TOKEN_ISSUER || undefined,
   /** Secret that signs cookies and tokens. */
   secret: required("BETTER_AUTH_SECRET"),
   /** API key of Resend. */
@@ -32,7 +39,7 @@ export const env = {
   /** Domain on which the session cookie is shared. Unset means the host of the public address only. */
   cookieDomain: process.env.COOKIE_DOMAIN || undefined,
   /** Origins that are allowed as redirect targets after sign-in. */
-  trustedOrigins: (process.env.TRUSTED_ORIGINS ?? "")
+  trustedOrigins: `${process.env.TRUSTED_ORIGINS ?? ""},${previousUrl ?? ""}`
     .split(",")
     .map((origin) => origin.trim())
     .filter(Boolean),
