@@ -6,6 +6,7 @@
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { defaultLocale, type Locale, localizePath } from "@/lib/locales";
+import { withRedirect } from "@/lib/redirect-target";
 import { getSessionUser, type SessionUser } from "@/lib/session";
 import { visitorLocale } from "@/lib/visitor-locale";
 
@@ -26,19 +27,10 @@ async function addressLocale(locale: Locale): Promise<Locale> {
   );
 }
 
-/** Returns the signed-in user. Sends a visitor without a session to the sign-in page. */
-export async function requireUser(locale: Locale): Promise<SessionUser> {
-  const user = await getSessionUser();
-  if (!user) {
-    redirect(localizePath(locale, "/sign-in"));
-  }
-  return user;
-}
-
 /**
  * Returns the user of an account page that is open in the right language.
  *
- * - sends a visitor without a session to the sign-in page
+ * - sends a visitor without a session to the sign-in page, which returns to this page
  * - sends the user to the same page in the language of the account
  * - uses the language of the address or of the visitor if the account has none
  */
@@ -46,7 +38,11 @@ export async function requireUserInLocale(
   locale: Locale,
   path: string,
 ): Promise<SessionUser> {
-  const user = await requireUser(locale);
+  const user = await getSessionUser();
+  if (!user) {
+    const page = path === "/" ? null : localizePath(locale, path);
+    redirect(withRedirect(localizePath(locale, "/sign-in"), page));
+  }
   const target = user.language ?? (await addressLocale(locale));
   if (target !== locale) {
     redirect(localizePath(target, path));
