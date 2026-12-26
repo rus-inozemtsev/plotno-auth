@@ -17,8 +17,10 @@ function required(name: string): string {
   return value;
 }
 
-/** Public address that the service had before the current one. */
-const previousUrl = process.env.PREVIOUS_URL || undefined;
+/** Origin of the public address that the service had before the current one. */
+const previousUrl = process.env.PREVIOUS_URL
+  ? new URL(process.env.PREVIOUS_URL).origin
+  : undefined;
 
 /** Settings of the service. All of them come from the environment. */
 export const env = {

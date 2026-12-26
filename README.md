@@ -129,8 +129,10 @@ The service works at two addresses at the same time, so that sites and applicati
 
 1. Set `PUBLIC_URL` to the new address, `PREVIOUS_URL` to the old one and `TOKEN_ISSUER` to the old issuer.
 2. Let every service accept both issuers and use the new address. Release the applications with the new address.
-3. Clear `TOKEN_ISSUER`. New tokens get the new issuer.
+3. When every service accepts both issuers, clear `TOKEN_ISSUER`. New tokens get the new issuer. Until the tokens issued before expire, `userinfo` and `language` answer 401 to them, and the applications have to refresh them.
 4. When the old address is not used any more, clear `PREVIOUS_URL` and turn the address off.
+
+To go back, swap `PUBLIC_URL` and `PREVIOUS_URL` and clear `TOKEN_ISSUER`. The service writes the current address to the avatars when it starts.
 
 ## License
 

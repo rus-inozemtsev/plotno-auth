@@ -31,7 +31,7 @@ const ownOrigins = [env.publicUrl, env.previousUrl]
 /**
  * Rejects requests that were not sent by the pages of this service.
  *
- * - compares the origin of the request with the public address
+ * - compares the origin of the request with the addresses of the service
  */
 const ownPagesOnly = createAuthMiddleware(async (ctx) => {
   if (!ownOrigins.includes(ctx.headers?.get("origin") ?? "")) {

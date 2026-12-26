@@ -90,14 +90,23 @@ export async function findAvatar(
 /**
  * Writes the current public address to the avatars of all users.
  *
+ * - locks the users who have an avatar
  * - builds the address of each stored avatar
  * - updates the users whose address differs
  */
 export async function updateAvatarAddresses(): Promise<void> {
   const image = sql<string>`${AVATAR_URL}::text || ${avatar.id}`;
-  await db
-    .update(user)
-    .set({ image })
-    .from(avatar)
-    .where(and(eq(avatar.userId, user.id), ne(user.image, image)));
+  await db.transaction(async (transaction) => {
+    await transaction
+      .select({ id: user.id })
+      .from(user)
+      .innerJoin(avatar, eq(avatar.userId, user.id))
+      .orderBy(user.id)
+      .for("update", { of: user });
+    await transaction
+      .update(user)
+      .set({ image })
+      .from(avatar)
+      .where(and(eq(avatar.userId, user.id), ne(user.image, image)));
+  });
 }
