@@ -55,14 +55,6 @@ export function SignOutEverywhere({ locale }: { locale: Locale }) {
         <h2 className="ui-dialog-title">{texts.question}</h2>
         <p className="text-muted">{texts.consequence}</p>
         <div className="ui-dialog-buttons">
-          <BusyButton
-            busyLabel={wait}
-            isBusy={isBusy}
-            isLarge={false}
-            kind="danger"
-            label={texts.confirm}
-            onClick={() => void confirm()}
-          />
           <Button
             aria-disabled={isBusy}
             isLarge={false}
@@ -75,6 +67,14 @@ export function SignOutEverywhere({ locale }: { locale: Locale }) {
           >
             {texts.cancel}
           </Button>
+          <BusyButton
+            busyLabel={wait}
+            isBusy={isBusy}
+            isLarge={false}
+            kind="danger"
+            label={texts.confirm}
+            onClick={() => void confirm()}
+          />
         </div>
       </dialog>
     </div>
